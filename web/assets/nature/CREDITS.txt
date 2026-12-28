@@ -1,0 +1,15 @@
+Ground, trees, plants (web/assets/nature, web/data/nature*)
+
+Pictures, all CC0 1.0 (public domain dedication), changed: resized, recoloured, combined
+  ambientCG.com  Ground003 Ground023 Ground088 Ground091 Ground103 Ground107 Ground108 Ground111 Grass004 (g_*.webp)
+                 LeafSet002 LeafSet003 LeafSet013 LeafSet018 LeafSet020 LeafSet022 LeafSet023 LeafSet024 Foliage001 Foliage002 Foliage006 (leaves_*, plants_*)
+                 Bark009 Bark012 Bark014 (bark_*)
+  polyhaven.com  dry_mud_field_001 (g_plough_*) palm_tree_bark (bark_*)
+Tree shapes, twigs, park furniture, water: own work (pipeline/nature_leaves.py, web/js/world/trees-gen.js, groundmesh_*.js)
+
+Data
+  Tree positions, heights, crown widths: Canopy Height Map, Meta and World Resources Institute, CC BY 4.0
+  Land cover: ESA WorldCover 2021 v200, CC BY 4.0. (c) ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+  Ground and field colours, field borders: Contains modified Copernicus Sentinel data 2025-2026 (Sentinel-2 L2A)
+  Parks, canals, ponds: (c) OpenStreetMap contributors, ODbL 1.0
+Estimated, not mapped: tree species, park paths and furniture, flower pots, litter, crop type (from satellite time series)

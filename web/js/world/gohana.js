@@ -1,0 +1,9 @@
+// Gohana Mod: what the owner's three pictures of 24 Dec 2026 show of the crossing under the elevated highway (used by the roads, the car park and the landmarks).
+// s = metres along NH-44, piers 9 and 10 stand at its two ends. Between them everything is open asphalt; the ten girders above are painted in different colours.
+export const PLAZA = { p0: 4907.3, p1: 4937.7, s0: 4908.35, s1: 4936.65, o: 14.6, zebra: [4938.2, 4941.2], zebraOsm: 1275497642, roadOsm: 170138436 };
+/** asphalt of the toll plaza (satellite picture): no kerbs, no footpaths, no sandy road edges inside. The notch in the south leaves the median of the highway alone. s = metres it is made larger */
+export const TOLL = [[28, -5040], [-2, -5010], [-20, -4950], [-33, -4905], [-38, -4870], [-38, -4790], [-40, -4740], [-35, -4700], [-32, -4640], [-28, -4590], [-10, -4590], [-6, -4700], [24, -4700], [26, -4590], [42, -4590], [45, -4640], [50, -4680], [62, -4700], [68, -4740], [72, -4770], [72, -4830], [78, -4870], [80, -4910], [70, -4950], [62, -5020]];
+export const inToll = (x, z, s = 0) => { if (x < -40 - s || x > 80 + s || z < -5040 - s || z > -4590 + s) return false; if (s) return true; let r = false; for (let i = 0, j = TOLL.length - 1; i < TOLL.length; j = i++) { const [a, b] = TOLL[i], [c, d] = TOLL[j]; if ((b > z) !== (d > z) && x < (c - a) * (z - b) / (d - b) + a) r = !r; } return r; };
+/** Samvidhan Chowk at Red Light Chowk (two dated press pictures of December 2026): the bay between the 58th and 59th row of piers has painted girders, plain cream piers and a polished floor behind low stone walls instead of the fence (landmarks_civic.js) */
+export const CHOWK = { p0: 6418.71, p1: 6449.77, s0: 6416.4, s1: 6452.1, row: [58, 59] };
+export const inPlaza = q => !!q && q.s > PLAZA.s0 && q.s < PLAZA.s1 && Math.abs(q.o) < PLAZA.o + .9;

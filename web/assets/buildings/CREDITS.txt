@@ -1,0 +1,14 @@
+facade.bin: textures of the houses (100 pictures: colour, relief, roughness, paint mask)
+
+1. Photo scans from Poly Haven, https://polyhaven.com , licence CC0 (public domain):
+   painted_plaster_wall, worn_mossy_plasterwall, white_rough_plaster, peeling_painted_wall, concrete_wall_003, plaster_grey_04,
+   rough_plasterbrick_05, red_brick, brick_wall_006, large_red_bricks, damaged_plaster, rebar_reinforced_concrete, whitewashed_brick,
+   patterned_brick_wall, stone_tile_wall, exterior_wall_cladding_02, square_tiled_wall, granite_tile_03, marble_01, box_profile_metal_sheet,
+   corrugated_iron_02, asbestos_sheet_02, worn_corrugated_iron, painted_metal_shutter, rusted_shutter, rusty_metal_shutter,
+   concrete_layers_02, rough_plaster_brick_04, concrete_floor_02
+   Changed: colours evened out, brightness corrected, reduced to 512 x 512.
+2. Everything else (windows, doors, gates, grilles, railings, jaali, washing, plants, tiles, Om sign, name plate, machines): own work,
+   drawn by the scripts in src/ (relief.py, elements.py). No logos and no names: the lines on the name plate are meant to be unreadable.
+
+Rebuild: python src/make_textures.py <folder with the Poly Haven 1k jpgs named id_d, id_n, id_r, id_a>
+Only some of our own parts, without the scans: python src/make_textures.py --only w_mill,w_louvre

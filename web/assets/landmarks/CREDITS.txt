@@ -1,0 +1,3 @@
+surface.webp: procedural surface textures (plaster, concrete, sheet, bricks, tiles, stone ...), made for this project: own work (terms: COPYRIGHT.txt).
+Signs are plain text drawn at runtime; no brand logos.
+No satellite picture and no reference photo is contained in these files.

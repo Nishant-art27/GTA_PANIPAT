@@ -1,0 +1,30 @@
+{
+ "note": "AUDIT, 24 Dec 2026: the street past the kos minar of Taraf Afghan (Sector 25 Part 2, minar at x 1104, z 2168). OpenStreetMap draws it as one straight line through the foot of the minar; on the satellite picture it bends round it, 3.3 m further south, with 4.5 m of road between the foot and the verge. Drawn 6.4 m wide like the other streets here, so its middle lies 4.5 m south of the old line. About +-1 m.",
+ "road_bends": [
+  [
+   259365401,
+   76.9811108,
+   29.3704934
+  ],
+  [
+   259365401,
+   76.9812291,
+   29.3704353
+  ],
+  [
+   259365401,
+   76.9813498,
+   29.370383
+  ],
+  [
+   259365401,
+   76.9814884,
+   29.3703471
+  ],
+  [
+   259365401,
+   76.9816492,
+   29.3703118
+  ]
+ ]
+}

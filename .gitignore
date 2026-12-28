@@ -1,0 +1,22 @@
+# Only what is named here goes to GitHub. Never: data/ (23 GB of raw data and work files, saved games), photos/, bug_screenshots/ (private pictures), trailer/
+/*
+!/.gitignore
+!/web/
+!/pipeline/
+!/tools/
+!/server.mjs
+!/start.command
+!/README.md
+!/ARCHITECTURE.md
+!/DATA_SOURCES.md
+!/LICENSE.md
+!/LICENSE-CONTENT.txt
+!/COPYRIGHT.txt
+.DS_Store
+__pycache__/
+.venv/
+node_modules/
+.locks/
+.env*
+*.log
+web/data/edits.json

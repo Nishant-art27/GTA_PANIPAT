@@ -1,0 +1,3 @@
+// A bigger or a smaller body for a voice: 'Vasant_92' = the voice Vasant, 0.92 times as high and as fast. The whole sound is played slower or faster (cubic between the samples), so nothing is cut, glued or bent.
+export const base = v => v.split('_')[0], tall = v => +(v.split('_')[1] ?? 100) / 100;
+export function body(s, k) { if (k === 1) return s; const n = Math.floor(s.x.length / k), y = new Float32Array(n), g = i => s.x[i] ?? 0; for (let i = 0; i < n; i++) { const p = i * k, j = Math.floor(p), t = p - j, a = g(j - 1), b = g(j), c = g(j + 1), d = g(j + 2); y[i] = b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a))); } return { x: y, rate: s.rate }; }

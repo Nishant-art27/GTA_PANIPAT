@@ -1,0 +1,17 @@
+"""How real are the houses? Compares a buildings.pack with the real outlines it is made from. Read only, about 10 s per part.
+python pipeline/check_footprints.py <folder with buildings.pack> match | taken | sections     (parts are independent, run them side by side)"""
+import os,sys,re,json,pickle,warnings,numpy as np,shapely; warnings.filterwarnings('ignore')
+from shapely import STRtree
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); sys.path.insert(0,'pipeline')
+from pack import read_pack
+D=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else 'web/data/'; what=sys.argv[2] if len(sys.argv)>2 else 'match'
+B,_=read_pack(D+'buildings.pack'); xy=B['xy'].reshape(-1,2).astype(float); s=B['start'].astype(int); n=len(s)-1; P=shapely.polygons(shapely.linearrings(xy[np.concatenate([np.r_[np.arange(a,b),a] for a,b in zip(s[:-1],s[1:])])],indices=np.repeat(np.arange(n),np.diff(s)+1))); src=B['src'] if 'src' in B else np.where(B['flags']&1,0,1)
+if what=='match':       # every real outline: how well does ONE house of the pack reproduce it?
+    q=pickle.load(open('data/work/fp_fused.pkl','rb')); g=shapely.from_wkb(q['g']); a=shapely.area(g); A=shapely.area(P); i,j=STRtree(P).query(g,predicate='intersects'); I=shapely.area(shapely.intersection(shapely.make_valid(g[i]),shapely.make_valid(P[j]))); iou=I/(a[i]+A[j]-I); best=np.zeros(len(g)); np.maximum.at(best,i,iou); cov=np.minimum(np.bincount(i,I,len(g))/a,1); k=q['multi']==0
+    print('houses',n,'| source %',{m:round(100*float((src&15==v).mean()),1) for v,m in enumerate(('estimate','google','microsoft','osm','hand','model'))},'| ground area estimated %.1f %%'%(100*A[src==0].sum()/A.sum()))
+    print('real outlines',len(g),'| overlap with the best single house: median %.2f, over 0.5: %.0f %%, over 0.7: %.0f %% | built at all (over half covered): %.1f %%'%(np.median(best[k]),100*(best[k]>.5).mean(),100*(best[k]>.7).mean(),100*(cov>.5).mean()))
+elif what=='taken':     # houses that landmarks_list.js hides by a point inside them: does each point still hit exactly one house?
+    t=open('web/js/world/landmarks_list.js').read(); m=re.search(r'const TAKEN = (\[.*?\]);',t,re.S); T=[tuple(v[:2]) for v in json.loads(re.sub(r'//[^\n]*','',m[1]).replace("'",'"').rstrip().rstrip(','))] if m else []; i,j=STRtree(P).query(shapely.points(np.array(T,float)),predicate='intersects'); c=np.bincount(i,minlength=len(T)); print('points in TAKEN',len(T),'| hit one house',int((c==1).sum()),'| none',[T[k] for k in np.flatnonzero(c==0)],'| several',[T[k] for k in np.flatnonzero(c>1)])
+elif what=='sections':  # the 250 m sections: every house in exactly one, sorted, nothing lost, nothing twice
+    t=B['tiles'].reshape(-1,4); c=np.column_stack((np.bincount(np.repeat(np.arange(n),np.diff(s)),xy[:,0],n),np.bincount(np.repeat(np.arange(n),np.diff(s)),xy[:,1],n)))/np.diff(s)[:,None]; own=np.repeat(np.arange(len(t)),t[:,3]); far=np.maximum(abs(c[:,0]/250-.5-t[own,0]),abs(c[:,1]/250-.5-t[own,1]))*250-125; i,j=STRtree(P).query(P,predicate='intersects'); m=i<j; i,j=i[m],j[m]; I=shapely.area(shapely.intersection(shapely.make_valid(P[i]),shapely.make_valid(P[j]))); x=(own[i]!=own[j])
+    print('sections',len(t),'| houses in them',int(t[:,3].sum()),'of',n,'| gap or overlap in the index',int((t[1:,2]!=t[:-1,2]+t[:-1,3]).sum()),'| same section twice',len(t)-len({(a,b) for a,b in t[:,:2].tolist()}),'| centre outside its section by over 30 m',int((far>30).sum()),'| houses that overlap by over 1 m2: inside sections',int((I[~x]>1).sum()),'across borders',int((I[x]>1).sum()))

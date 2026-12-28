@@ -1,0 +1,1 @@
+Shouts of a crowd: words spoken by the voices of macOS and changed by tools/audio/panic.mjs, screams and steps made in code.

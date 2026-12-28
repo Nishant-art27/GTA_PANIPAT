@@ -1,0 +1,10 @@
+/* What is left of the firecrackers (js/city/patakhe.js): a small plate over the speed dial, only while he uses them. Colours of hud.css. */
+#hud .patakhe{position:absolute;right:var(--edge-r);bottom:calc(var(--edge-b) + var(--dial) + .85rem);display:flex;align-items:center;gap:.95rem;padding:.42rem .9rem .46rem .7rem;border-radius:.7rem;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s;contain:layout style}
+#hud .patakhe.on{opacity:1;visibility:visible;transition:opacity .12s}
+.patakhe .it{display:flex;align-items:center;gap:.34rem;transition:opacity .2s}.patakhe svg{width:1.45rem;height:1.45rem;flex:none}.patakhe b{font-size:1.22rem;font-weight:800;font-variant-numeric:tabular-nums;min-width:1.05em;line-height:1.2}.patakhe kbd{font-size:.82rem}.patakhe small{font-size:.82rem;color:var(--soft);font-weight:600}
+.patakhe .out{opacity:.45}.patakhe:not(.foot) .anaar{display:none}.patakhe .power{position:absolute;left:0;right:0;bottom:0;height:.24rem;opacity:0;background:var(--wash2);transition:opacity .15s}.patakhe.winds .power{opacity:1}.patakhe .power i{display:block;height:100%;background:#ff8a1e;transform:scaleX(0);transform-origin:0 0}
+.patakhe.winds .glut{animation:glut .14s infinite alternate}@keyframes glut{to{opacity:.35;transform:scale(1.5);transform-origin:18px 2.6px}}
+#hud.mapping .patakhe,#hud.photo .patakhe{visibility:hidden}@media(max-height:22.5rem){#hud.touch .radio p{display:none}} /* what RJ Babli says is to be heard anyway */
+#hud.touch .patakhe{bottom:max(26px,env(safe-area-inset-bottom));right:calc(max(26px,env(safe-area-inset-right)) + 64px + .9rem + 96px + .55rem + .7rem);flex-direction:column;align-items:stretch;padding:.15rem 0;gap:0}#hud.touch .patakhe.on{pointer-events:auto}#hud.touch .patakhe .it{min-height:min(44px,10vh);padding:0 .7rem}#hud.touch .patakhe small{display:none}#hud.touch .patakhe kbd{display:none}
+@media(max-width:46rem){#hud .patakhe{bottom:calc(var(--edge-b) + var(--dial) + 5.2rem)}}
+@media(prefers-reduced-motion:reduce){.patakhe.winds .glut{animation:none}#hud .patakhe{transition:none}}

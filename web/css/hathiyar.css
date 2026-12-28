@@ -1,0 +1,40 @@
+/* weapons: plate at the lower right where the speed dial is while riding, cross, row to choose from, buttons on a phone */
+#hud .weapon{position:absolute;right:var(--edge-r);bottom:var(--edge-b);display:grid;grid-template-columns:auto auto;align-items:center;gap:0 .9rem;padding:.55rem .95rem .5rem;border-radius:.6rem;min-width:13rem;animation:weapon-in .22s var(--out)}
+#hud .weapon[hidden],#hud .arms-touch[hidden]{display:none}
+#hud .weapon em{grid-column:1/-1;font-style:normal;font-size:.82rem;font-weight:600;color:var(--soft);line-height:1.2}
+#hud .pic{display:block;width:7.6rem;height:2.45rem;background:var(--ink);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+#hud .weapon .ammo{display:flex;align-items:baseline;justify-content:flex-end;gap:.4rem;font-variant-numeric:tabular-nums}
+#hud .weapon .ammo b{font-size:2rem;font-weight:800;line-height:1;min-width:1.1em;text-align:right}
+#hud .weapon .ammo span{font-size:1.02rem;font-weight:600;color:var(--soft);min-width:1.7em}
+#hud .weapon.low .ammo b{color:var(--bad)}
+#hud .weapon.load .ammo b{opacity:.35}
+@keyframes weapon-in{from{transform:translateY(.4rem);opacity:0}}
+#hud .cross{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .12s;--g:8px;color:#fff;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.85))}
+#hud .cross.on{opacity:1}
+#hud .cross i{position:absolute;background:currentColor;transition:transform .07s linear}
+#hud .cross i:nth-child(1),#hud .cross i:nth-child(2){width:3px;height:10px;left:-1.5px;top:-5px;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+#hud .cross i:nth-child(3),#hud .cross i:nth-child(4){width:10px;height:3px;left:-5px;top:-1.5px;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+#hud .cross i:nth-child(1){transform:translateY(calc(-1*var(--g) - 4.5px))}#hud .cross i:nth-child(2){transform:translateY(calc(var(--g) + 4.5px))}
+#hud .cross i:nth-child(3){transform:translateX(calc(-1*var(--g) - 4.5px))}#hud .cross i:nth-child(4){transform:translateX(calc(var(--g) + 4.5px))}
+#hud .cross::before{content:"";position:absolute;width:4px;height:4px;left:-2px;top:-2px;border-radius:50%;background:currentColor;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+#hud .cross.foe{color:#ff5a4d}#hud .cross.friend{color:#7fe08a}
+#hud .cross u{position:absolute;left:-13px;top:-13px;width:26px;height:26px;opacity:0;background:linear-gradient(45deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,#fff 47% 53%,transparent 53%);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+#hud .cross.hit u{opacity:1}#hud .cross.head u{filter:sepia(1) saturate(9) hue-rotate(-35deg)}
+#hud .arms{position:absolute;left:50%;bottom:calc(var(--edge-b) + 8.4rem);display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;max-width:min(62rem,94vw);transform:translate(-50%,.4rem);opacity:0;visibility:hidden;transition:opacity .14s,transform .18s var(--out),visibility 0s .18s}
+#hud .arms.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .14s,transform .18s var(--out)}
+#hud .arms .one{position:relative;display:grid;justify-items:center;gap:.15rem;padding:.55rem .8rem .5rem;border-radius:.55rem;min-width:7.2rem;font-size:.86rem;font-weight:600}
+#hud .arms .one kbd{position:absolute;left:.4rem;top:.35rem;font-size:.72rem}
+#hud .arms .one .pic{width:6rem;height:2.2rem;margin-top:.45rem}
+#hud .arms .one.now{background:var(--ink);color:var(--solid)}#hud .arms .one.now .pic{background:var(--solid)}#hud .arms .one.now kbd{border-color:currentColor}
+#hud .arms-touch{position:absolute;right:calc(var(--edge-r) + 5.6rem);bottom:calc(var(--edge-b) + 6.2rem);display:grid;grid-template-columns:repeat(2,3.6rem);gap:.7rem}
+#hud .arms-touch button{width:3.6rem;height:3.6rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(10,14,20,.45);position:relative;touch-action:none}
+#hud .arms-touch button.on{background:rgba(255,255,255,.75)}
+#hud .arms-touch button::before{content:"";position:absolute;inset:.95rem;background:#fff;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}#hud .arms-touch button.on::before{background:#111}
+#hud .arms-touch .fire{--i:radial-gradient(circle,#000 45%,transparent 47%)}
+#hud .arms-touch .aim{--i:radial-gradient(circle,#000 12%,transparent 14% 52%,#000 54% 64%,transparent 66%)}
+#hud .arms-touch .load{--i:conic-gradient(from 40deg,#000 78%,transparent 0)}#hud .arms-touch .load::before{border-radius:50%}
+#hud .arms-touch .next{--i:linear-gradient(135deg,transparent 35%,#000 36% 50%,transparent 51%)}
+#hud.touch .weapon{bottom:auto;top:calc(max(1.15rem,env(safe-area-inset-top)) + 3.6rem);transform:scale(.8);transform-origin:right top}
+#hud .dial.speed:not(.off)~.weapon{bottom:calc(var(--edge-b) + var(--dial) + .8rem)}
+#hud.mapping .weapon,#hud.mapping .cross{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#hud .weapon{animation:none}#hud .arms{transition:none}#hud .cross i{transition:none}}

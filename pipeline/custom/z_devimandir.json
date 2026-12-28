@@ -1,0 +1,36 @@
+{
+ "note": "LANDMARKS, 25 Dec 2026: the way through the gate of the Devi Mandir. OpenStreetMap has it 3.5 m west of the opening, which is 4.2 m wide with its middle at x 486.9, z -1040.5 (feet of the pillars on the satellite picture of 13 Feb 2025 and the photograph on panipat.gov.in; the roofs lean north on that picture, the older note took them for the feet and had x 489.2). Behind the gate the way runs east of the big trees. No road is divided, the numbers stay. Belongs to landmarks_sights.js, which puts the gate up and leaves house 104417 out. Live roads.json has the same change by hand.",
+ "road_points": [
+  [
+   76.9749789,
+   29.3993888,
+   76.9750159,
+   29.3993872
+  ]
+ ],
+ "road_bends": [
+  [
+   1339843731,
+   76.9750118,
+   29.3993322
+  ],
+  [
+   1339843731,
+   76.97502,
+   29.3995631
+  ],
+  [
+   1339843731,
+   76.9750005,
+   29.3997977
+  ]
+ ],
+ "road_widths_at": [
+  [
+   76.9750159,
+   29.3993872,
+   3.8,
+   "fix"
+  ]
+ ]
+}

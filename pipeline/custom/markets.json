@@ -1,0 +1,319 @@
+{
+ "note": "Markets the owner knows and no open data has. 24 Dec 2026: 'the main market of Vikas Nagar along the wall is shop after shop'. Read as the street along the west wall of the NFL township (OSM way 259347076), from the HDFC ATM up to the NFL gate.",
+ "markets": [
+  {
+   "name": "Vikas Nagar market",
+   "way": 259347076,
+   "z": [
+    2880,
+    3400
+   ],
+   "side": "west",
+   "unit": 3.4
+  }
+ ],
+ "bazaars": [
+  {
+   "name": "Insar Bazaar",
+   "sure": "sure",
+   "parts": [
+    {
+     "ways": [
+      259399962,
+      259412595
+     ],
+     "from": [
+      -97,
+      -478
+     ],
+     "via": [
+      [
+       260,
+       -628
+      ]
+     ],
+     "to": [
+      282,
+      -765
+     ]
+    },
+    {
+     "ways": [
+      259400079
+     ],
+     "from": [
+      146,
+      -460
+     ],
+     "to": [
+      244,
+      -248
+     ]
+    }
+   ],
+   "w": 8.3,
+   "trades": [
+    "clothes",
+    "ladies",
+    "fabric"
+   ],
+   "cloths": true,
+   "about": "press: 25 to 30 ft between the shops; picture of 3 Nov 2026: cloths across the lane, clothes in front of the shops"
+  },
+  {
+   "name": "Chaura Bazaar",
+   "sure": "sure",
+   "ways": [
+    259399956
+   ],
+   "from": [
+    -8,
+    -422
+   ],
+   "to": [
+    -35,
+    -249
+   ],
+   "w": 9.2,
+   "trades": [
+    "clothes"
+   ],
+   "floors": [
+    2,
+    4
+   ],
+   "about": "width measured between mapped house fronts; press picture: two to four storeys, clothes shops"
+  },
+  {
+   "name": "Pachranga Bazaar",
+   "sure": "sure",
+   "ways": [
+    259399956
+   ],
+   "from": [
+    -35,
+    -249
+   ],
+   "to": [
+    249,
+    -85
+   ],
+   "w": 6.0,
+   "about": "width measured between mapped house fronts"
+  },
+  {
+   "name": "Halwai Hatta",
+   "sure": "sure",
+   "ways": [
+    259400163
+   ],
+   "from": [
+    390,
+    -435
+   ],
+   "to": [
+    532,
+    -264
+   ],
+   "w": 3.9,
+   "trades": [
+    "sweet"
+   ],
+   "about": "width measured between mapped house fronts; press: too narrow for a fire engine. Trade: halwai = maker of sweets"
+  },
+  {
+   "name": "Gur Mandi",
+   "sure": "sure",
+   "ways": [
+    259412596
+   ],
+   "from": [
+    532,
+    -264
+   ],
+   "to": [
+    414,
+    162
+   ],
+   "trades": [
+    "gur",
+    "kirana"
+   ],
+   "about": "trade: gur = jaggery"
+  },
+  {
+   "name": "Palika Bazaar",
+   "sure": "sure",
+   "ways": [
+    1069332110,
+    1069332112
+   ],
+   "at": [
+    -60,
+    -405
+   ],
+   "r": 120,
+   "trades": [
+    "bedding",
+    "textile"
+   ],
+   "about": "municipal building with 36 shops and a car park; press picture: handloom and blanket shops at the entrance"
+  },
+  {
+   "name": "Subhash Bazaar",
+   "sure": "likely",
+   "parts": [
+    {
+     "ways": [
+      259412715,
+      259400163
+     ],
+     "from": [
+      286,
+      -662
+     ],
+     "to": [
+      358,
+      -455
+     ]
+    },
+    {
+     "ways": [
+      259412588
+     ],
+     "at": [
+      366,
+      -529
+     ],
+     "r": 170
+    }
+   ],
+   "at": [
+    366,
+    -529
+   ],
+   "about": "area certain (OpenStreetMap 874801634); main lane from Salar Gunj Gate past Gyan Halwai to Roshan Mahal after two addresses, lane likely"
+  },
+  {
+   "name": "Railway Road Market",
+   "sure": "sure",
+   "ways": [
+    259245536
+   ],
+   "from": [
+    -456,
+    -46
+   ],
+   "to": [
+    -179,
+    -147
+   ],
+   "w": 12.4,
+   "about": "width measured between mapped house fronts"
+  },
+  {
+   "name": "Kishanpura Market",
+   "sure": "sure",
+   "ways": [
+    259342233
+   ],
+   "from": [
+    -402,
+    1718
+   ],
+   "to": [
+    -136,
+    1103
+   ],
+   "about": "OpenStreetMap: Krishanpura Main Bazaar"
+  },
+  {
+   "name": "Sanoli Road Market",
+   "sure": "sure",
+   "ways": [
+    259365252,
+    259365248
+   ],
+   "box": [
+    115,
+    300,
+    1210,
+    760
+   ],
+   "about": "densest from x 600 to x 1200"
+  },
+  {
+   "name": "Amar Bhawan Chowk Market",
+   "sure": "sure",
+   "ways": [
+    259400075,
+    259400079,
+    259400357,
+    259412596
+   ],
+   "at": [
+    414,
+    162
+   ],
+   "r": 170,
+   "w": 5.7,
+   "trades": [
+    "textile",
+    "bedding"
+   ],
+   "about": "width measured between mapped house fronts; addresses say Handloom market"
+  },
+  {
+   "name": "Ram Lal Chowk Market",
+   "sure": "sure",
+   "ways": [
+    258983811,
+    258983814,
+    258983821
+   ],
+   "at": [
+    -1199,
+    -517
+   ],
+   "r": 230,
+   "w": 12.5,
+   "about": "width measured between mapped house fronts"
+  },
+  {
+   "name": "Sarafa Bazaar",
+   "sure": "likely",
+   "ways": [
+    259400163
+   ],
+   "from": [
+    434,
+    -397
+   ],
+   "to": [
+    486,
+    -342
+   ],
+   "trades": [
+    "jewellery"
+   ],
+   "about": "the jewellers' part of Halwai Hatta: two shops with this address stand there. Trade: sarafa = jewellers"
+  },
+  {
+   "name": "Shah Market",
+   "sure": "likely",
+   "ways": [
+    259400079
+   ],
+   "from": [
+    146,
+    -460
+   ],
+   "to": [
+    136,
+    -370
+   ],
+   "about": "the first 90 m of the lane south of Insar Chowk: four addresses (Shah Market, Shah Shopping Centre) lie on it; how far the market reaches is an estimate"
+  }
+ ],
+ "note_bazaars": "Named by the owner on 24 Dec 2026. Streets and certainty from GAME_places.md (addresses in Overture, Foursquare, OpenStreetMap, 24 Dec 2026). Only walls along these streets are marked as shop fronts, the app fills them with unnamed shops."
+}

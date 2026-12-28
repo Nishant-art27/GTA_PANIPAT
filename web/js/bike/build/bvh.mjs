@@ -1,0 +1,16 @@
+// Small bounding volume hierarchy, only used to bake ambient occlusion.
+export function buildBVH(P, I) { // P positions, I indices -> {nodes, order}
+  const n = I.length / 3, order = new Uint32Array(n), C = new Float32Array(n * 3), B = new Float32Array(n * 6), nodes = []; for (let t = 0; t < n; t++) { order[t] = t; for (let a = 0; a < 3; a++) { const p = P[3 * I[3 * t] + a], q = P[3 * I[3 * t + 1] + a], r = P[3 * I[3 * t + 2] + a]; B[6 * t + a] = Math.min(p, q, r); B[6 * t + 3 + a] = Math.max(p, q, r); C[3 * t + a] = (B[6 * t + a] + B[6 * t + 3 + a]) / 2; } }
+  const make = (s, e) => { const id = nodes.length / 8, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9], c = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; nodes.push(0, 0, 0, 0, 0, 0, 0, 0); for (let k = s; k < e; k++) { const t = order[k]; for (let a = 0; a < 3; a++) { b[a] = Math.min(b[a], B[6 * t + a]); b[a + 3] = Math.max(b[a + 3], B[6 * t + 3 + a]); c[a] = Math.min(c[a], C[3 * t + a]); c[a + 3] = Math.max(c[a + 3], C[3 * t + a]); } } for (let a = 0; a < 6; a++) nodes[8 * id + a] = b[a];
+    if (e - s <= 4) { nodes[8 * id + 6] = -(s + 1); nodes[8 * id + 7] = e; return id; } let ax = 0; for (let a = 1; a < 3; a++) if (c[a + 3] - c[a] > c[ax + 3] - c[ax]) ax = a; const sub = order.subarray(s, e); sub.sort((p, q) => C[3 * p + ax] - C[3 * q + ax]); const m = (s + e) >> 1; const l = make(s, m), r = make(m, e); nodes[8 * id + 6] = l; nodes[8 * id + 7] = r; return id; };
+  make(0, n); return { nodes: new Float32Array(nodes), order };
+}
+/** nearest hit within far -> {t, back} or null */
+export function cast(bvh, P, I, ox, oy, oz, dx, dy, dz, far, hit) {
+  const { nodes: N, order } = bvh, ix = 1 / dx, iy = 1 / dy, iz = 1 / dz, st = cast.stack; let sp = 0, best = far, back = false, found = false; st[sp++] = 0;
+  while (sp) { const o = 8 * st[--sp]; let a = (N[o] - ox) * ix, b = (N[o + 3] - ox) * ix, lo = Math.min(a, b), hi = Math.max(a, b); a = (N[o + 1] - oy) * iy; b = (N[o + 4] - oy) * iy; lo = Math.max(lo, Math.min(a, b)); hi = Math.min(hi, Math.max(a, b)); a = (N[o + 2] - oz) * iz; b = (N[o + 5] - oz) * iz; lo = Math.max(lo, Math.min(a, b)); hi = Math.min(hi, Math.max(a, b)); if (hi < Math.max(lo, 0) || lo > best) continue;
+    if (N[o + 6] >= 0) { st[sp++] = N[o + 6]; st[sp++] = N[o + 7]; continue; }
+    for (let k = -N[o + 6] - 1; k < N[o + 7]; k++) { const t = order[k], A = 3 * I[3 * t], Bq = 3 * I[3 * t + 1], Cq = 3 * I[3 * t + 2], e1x = P[Bq] - P[A], e1y = P[Bq + 1] - P[A + 1], e1z = P[Bq + 2] - P[A + 2], e2x = P[Cq] - P[A], e2y = P[Cq + 1] - P[A + 1], e2z = P[Cq + 2] - P[A + 2], px = dy * e2z - dz * e2y, py = dz * e2x - dx * e2z, pz = dx * e2y - dy * e2x, det = e1x * px + e1y * py + e1z * pz; if (det > -1e-14 && det < 1e-14) continue; const inv = 1 / det, tx = ox - P[A], ty = oy - P[A + 1], tz = oz - P[A + 2], u = (tx * px + ty * py + tz * pz) * inv; if (u < 0 || u > 1) continue; const qx = ty * e1z - tz * e1y, qy = tz * e1x - tx * e1z, qz = tx * e1y - ty * e1x, v = (dx * qx + dy * qy + dz * qz) * inv; if (v < 0 || u + v > 1) continue; const d = (e2x * qx + e2y * qy + e2z * qz) * inv; if (d > 1e-5 && d < best) { best = d; back = det < 0; found = true; } } }
+  hit.t = best; hit.back = back; return found;
+}
+cast.stack = new Int32Array(128);

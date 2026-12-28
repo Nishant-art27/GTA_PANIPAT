@@ -1,0 +1,30 @@
+// Tileable 256 x 256 surface details, one layer each. R,G = slope of the surface, B = roughness change (128 = none), A = colour multiplier (255 = none).
+const N = 256, TAU = Math.PI * 2, { sin, cos, abs, min, max, floor, sqrt, hypot } = Math, clamp = (v, a, b) => v < a ? a : v > b ? b : v, step = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const mod = (a, n) => ((a % n) + n) % n, rnd = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const noise = (x, y, p, s) => { const i = floor(x), j = floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g), r = (a, b) => rnd(mod(a, p), mod(b, p), s); return (r(i, j) * (1 - u) + r(i + 1, j) * u) * (1 - v) + (r(i, j + 1) * (1 - u) + r(i + 1, j + 1) * u) * v; };
+const fbm = (u, v, p, o, s) => { let a = 0.5, r = 0, t = 0; for (let k = 0; k < o; k++) { r += a * noise(u * p, v * p, p, s + k); t += a; a *= 0.55; p *= 2; } return r / t; };
+const cells = (u, v, p, s, j = 0.9) => { const x = u * p, y = v * p, i = floor(x), k = floor(y); let a = 9, b = 9, id = 0; for (let m = -1; m <= 1; m++) for (let n = -1; n <= 1; n++) { const c = mod(i + m, p), d = mod(k + n, p), X = i + m + 0.5 + (rnd(c, d, s) - 0.5) * j, Y = k + n + 0.5 + (rnd(c, d, s + 9) - 0.5) * j, q = hypot(X - x, Y - y); if (q < a) { b = a; a = q; id = rnd(c, d, s + 5); } else if (q < b) b = q; } return [a, b, id]; };
+const tri = x => abs(mod(x, 1) - 0.5) * 2, box = (x, y, a, b, r) => { const p = abs(x) - a + r, q = abs(y) - b + r; return hypot(max(p, 0), max(q, 0)) + min(max(p, q), 0) - r; };
+// each layer: (u,v) -> [height 0..1, roughness change, colour]; bump = how strongly the height is turned into slope
+const L = {
+  none: [0, () => [0, 0, 1]],
+  leather: [7, (u, v) => { const [a, b, id] = cells(u, v, 26, 3), c = step(0.02, 0.32, b - a), w = fbm(u, v, 5, 3, 21), f = fbm(u, v, 40, 2, 5); return [c * (0.75 + 0.25 * id) + 0.18 * f + 0.8 * w * w, (1 - c) * 0.22 - 0.12 * w, 0.62 + 0.30 * c + 0.08 * f]; }],
+  denim: [5, (u, v) => { const d = (u + v) * 34, t = tri(d), wv = tri((u - v) * 34 * 0.5 + floor(d) * 0.5), s = fbm(u, v, 6, 4, 31), k = noise(u * 64, v * 6, 64, 33); return [0.75 * t + 0.25 * wv + 0.3 * k, 0.05, 0.66 + 0.26 * step(0.25, 0.7, t) + 0.30 * (s - 0.5) + 0.12 * (k - 0.5)]; }],
+  cast: [4, (u, v) => { const a = fbm(u, v, 34, 3, 41), b = fbm(u, v, 9, 3, 43); return [0.85 * a + 0.45 * b, (a - 0.5) * 0.35 + (b - 0.5) * 0.3, 0.86 + 0.2 * (b - 0.35)]; }],
+  knurl: [9, (u, v) => { const a = tri((u + v) * 8), b = tri((u - v) * 8), h = min(step(0.12, 0.5, a), step(0.12, 0.5, b)); return [h, (1 - h) * 0.1, 0.62 + 0.38 * h]; }],
+  treadR: [15, (u, v) => { // v across the tyre, u along: two pitches of a classic block tread
+    const x = (v - 0.5) * 2, s = x < 0 ? 1 : -1, ax = abs(x), z = u * 2 + (s < 0 ? 0.5 : 0); let g = 1; g = min(g, step(0.018, 0.034, abs(x - 0.075 * (tri(u * 2) * 2 - 1)) - 0.010)); const q = 0.42 + 0.055 * (tri(u * 2 + 0.25) * 2 - 1); g = min(g, step(0.016, 0.032, abs(ax - q) - 0.008)); const sl = mod(z + ax * 0.55, 1); if (ax > 0.13 && ax < q) g = min(g, step(0.02, 0.05, abs(sl - 0.5) - 0.045)); const so = mod(z - ax * 0.35 + 0.35, 1); if (ax > q) g = min(g, step(0.02, 0.055, abs(so - 0.5) - 0.075)); const sip = mod(z * 2 + ax * 1.1 + 0.2, 1); if (ax < 0.95) g = min(g, 0.55 + 0.45 * step(0.02, 0.05, abs(sip - 0.5) - 0.008)); return [g, (1 - g) * 0.1, 0.5 + 0.5 * g + 0.14 * (fbm(u, v, 14, 3, 51) - 0.5)]; }],
+  treadF: [14, (u, v) => { const x = (v - 0.5) * 2, ax = abs(x), w = (tri(u * 3) * 2 - 1); let g = 1; for (const c of [0, 0.3, 0.6]) g = min(g, step(0.014, 0.03, abs(ax - c - 0.022 * w * (c ? 1 : 0)) - 0.011)); const sh = mod(u * 3 + (x > 0 ? 0.5 : 0) + ax * 0.6, 1); if (ax > 0.62) g = min(g, step(0.02, 0.06, abs(sh - 0.5) - 0.06)); const sip = mod(u * 6 + x * 0.8, 1); if (ax < 0.6) g = min(g, 0.6 + 0.4 * step(0.015, 0.05, abs(sip - 0.5) - 0.012)); return [g, (1 - g) * 0.1, 0.52 + 0.48 * g + 0.14 * (fbm(u, v, 14, 3, 57) - 0.5)]; }],
+  turned: [1.6, (u, v) => { const a = noise(u * 6, v * 128, 128, 61), b = noise(u * 128, v * 6, 128, 63); return [0.5 * a + 0.5 * b, (a + b - 1) * 0.25, 0.94 + 0.06 * a]; }],
+  cloth: [5, (u, v) => { const a = u * 24, b = v * 24, o = (floor(a) + floor(b)) % 2, p = sin(mod(a, 1) * Math.PI), q = sin(mod(b, 1) * Math.PI), f = fbm(u, v, 48, 2, 71); return [(o ? p : q) * 0.8 + 0.3 * f, 0.03, 0.72 + 0.28 * (o ? p : q) + 0.1 * (f - 0.5)]; }],
+  chain: [9, (u, v) => { const p = mod(v * 2, 1), y = (p - 0.5) * 12.7, x = (mod(u * 4, 1) - 0.5) * 11.5, d = min(hypot(y - 6.35, x) - 4.0, hypot(y + 6.35, x) - 4.0, max(abs(x) - 2.7, abs(y) - 6.35)), pin = min(hypot(y - 6.35, x), hypot(y + 6.35, x)) - 1.9, h = 0.65 * (1 - step(-0.5, 0.3, d)) + 0.35 * (1 - step(-0.3, 0.3, pin)); return [h, 0, 0.16 + 0.84 * (1 - step(-0.3, 0.4, d))]; }],
+};
+export const SCALE = { none: [1, 1], leather: [1 / 0.048, 1 / 0.048], denim: [1 / 0.055, 1 / 0.055], cast: [1 / 0.06, 1 / 0.06], knurl: [1 / 0.034, 1 / 0.034], treadR: [11, 1], treadF: [8, 1], turned: [1 / 0.05, 1 / 0.05], cloth: [1 / 0.03, 1 / 0.03], chain: [1 / 0.046, 1 / 0.0254] };
+export function buildDetail(names) {
+  const out = new Uint8Array(names.length * N * N * 4);
+  names.forEach((name, l) => {
+    const [bump, fn] = L[name], H = new Float32Array(N * N), o = l * N * N * 4; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const [h, r, a] = fn((x + 0.5) / N, (y + 0.5) / N), i = y * N + x; H[i] = h; out[o + 4 * i + 2] = clamp(128 + r * 255, 0, 255); out[o + 4 * i + 3] = clamp(a * 255, 0, 255); }
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const g = (a, b) => H[mod(y + b, N) * N + mod(x + a, N)], i = y * N + x, dx = (g(1, 0) - g(-1, 0)) / 2 * bump, dy = (g(0, 1) - g(0, -1)) / 2 * bump; out[o + 4 * i] = clamp(128 - dx * 64, 0, 255); out[o + 4 * i + 1] = clamp(128 - dy * 64, 0, 255); }
+  });
+  return { size: N, layers: names.length, data: out };
+}

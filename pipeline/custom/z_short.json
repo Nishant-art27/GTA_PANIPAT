@@ -1,0 +1,91 @@
+{
+"note": "PHOTOS, 24 Dec 2026: twelve short pieces (under 14 m) that had only the default width of their class, between two measured neighbours of one width: mean of the neighbours. Else the road is wide for a few metres and narrow again. ESTIMATE from the neighbours. Order as in the names below.",
+"names": [
+"Krishanpura Main Bazaar",
+"Sanoli Road",
+"Sanoli Road",
+"Sanoli Road",
+"Tehsil Road",
+"Devi Mandir Road",
+"Devi Mandir Road",
+"Devi Mandir Road",
+"Devi Mandir Road",
+"Devi Mandir Road",
+"Jatal Road",
+"Barsat Road"
+],
+"road_widths_at": [
+[
+76.9674668,
+29.377899,
+5.22,
+"fix"
+],
+[
+76.9931573,
+29.3886684,
+6.2,
+"fix"
+],
+[
+76.9931439,
+29.3886007,
+6.2,
+"fix"
+],
+[
+76.9928081,
+29.3886666,
+6.87,
+"fix"
+],
+[
+76.9718832,
+29.401926,
+6.42,
+"fix"
+],
+[
+76.9747388,
+29.3989515,
+7.9,
+"fix"
+],
+[
+76.9764304,
+29.4009209,
+7.83,
+"fix"
+],
+[
+76.9792901,
+29.4041724,
+7.6,
+"fix"
+],
+[
+76.9784207,
+29.4082963,
+7.54,
+"fix"
+],
+[
+76.9787709,
+29.410392,
+7.55,
+"fix"
+],
+[
+76.9482087,
+29.3774912,
+9.5,
+"fix"
+],
+[
+76.9748089,
+29.4133314,
+5.5,
+"fix"
+]
+]
+}

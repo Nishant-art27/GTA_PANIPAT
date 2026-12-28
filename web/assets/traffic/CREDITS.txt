@@ -1,0 +1,24 @@
+Traffic and street life of Panipat Ride
+All shapes, pictures and movements in models.pack.gz and web/js/traffic are own work, made by the scripts in web/js/traffic/bake and web/js/traffic/paint.js, faces.js, art.js. No makers' emblems, no photos, no downloaded models. Model names are plain text.
+Number plates: "HR 06" (Panipat) and four neutral digits, no series letters, so that no real number is shown.
+
+Sizes (length x width x height / wheelbase / ground clearance, mm), makers' figures for India as listed by these pages, looked up on 23 Dec 2026:
+Hyundai Venue 2022      3995x1770x1617 / 2500 / 190   carscoops.com, spinny.com (older sites say 190, spinny 195 for the clearance)
+Hyundai Creta 2024      4330x1790x1635 / 2610 / 190   hyundai.com/in brochure, autocarindia.com
+Toyota Fortuner 2021    4795x1855x1835 / 2745 / 225   autocarindia.com
+Maruti Swift 2018-24    3845x1735x1530 / 2450 / 163   cardekho.com, spinny.com (the 2024 car is 3860 long, 1520 high)
+Maruti WagonR 2019      3655x1620x1675 / 2435 / 165   91wheels.com, autocarindia.com
+Maruti Dzire 2017-24    3995x1735x1515 / 2450 / 163   cardekho.com
+Maruti Baleno 2022      3990x1745x1500 / 2520 / 170   91wheels.com, bajajfinserv.in
+Maruti Brezza 2022      3995x1790x1685 / 2500 / 198   spinny.com, bajajfinserv.in
+Maruti Ertiga 2022      4395x1735x1690 / 2740 / 180   marutisuzuki.com, autocarindia.com
+Maruti Alto 800         3445x1490x1475 / 2360 / 160   cars24.com, autocarindia.com (some pages give 1515 for the width)
+Mahindra Scorpio Classic 4456x1820x1995 / 2680 / 209  autocarindia.com
+Mahindra Bolero         3995x1745x1880 / 2680 / 180   autocarindia.com
+Mahindra Thar 2020      3985x1820x1844 / 2450 / 226   zigwheels.com, autocarindia.com, bajajfinserv.in
+Tata Nexon 2023         3995x1804x1620 / 2498 / 208   zigwheels.com
+Tata Punch 2021         3827x1742x1615 / 2445 / 187   royalsundaram.in, bajajfinserv.in (the facelift is longer)
+Kia Seltos 2023         4365x1800x1645 / 2610 / 190   v3cars.com
+Hyundai i20 2023        3995x1775x1505 / 2580 / 170   hyundai.com/in
+Toyota Innova Crysta    4735x1830x1795 / 2750 / 178   autocarindia.com
+The outlines, lamps and grilles were drawn from general knowledge of these cars, not traced: they are recognisable, not exact copies. Other vehicles use typical sizes of their kind.

@@ -1,0 +1,38 @@
+// Where weapons come from: what lies on the ground, the man who sells, the page in the phone. Part of game/hathiyar.js, contract: data/work/flow/GANG_API.md.
+// The seller and his corner are invented. He stands on the open ground between the railway and the ramp of the underpass at the Sabzi Mandi, no real house, no real shop. His models and sentences are those of the street.
+import * as THREE from 'three';
+import { h, icon, key, text, clear } from '../ui/dom.js';
+import { rs } from './money.js';
+import { castOf } from './cast.js';
+const { sin, cos, hypot, abs, min, max, PI, random, floor } = Math, SPOT = { x: -503.2, z: 2233.4, h: 1.95, name: 'Mistri' }, VEST = 'golijacket';
+export function createStore(ctx, H) {
+  const M = ctx.modules, P = ctx.player, B = M.bike, W = H.WEAPONS, toast = (t, o) => ctx.events.emit('toast', typeof t === 'string' ? { text: t, ms: 3000, ...o } : t);
+  // ---------------------------------------------------------------------------------------------------------------- on the ground: 16 places, the oldest one goes when all are taken
+  const N = 16, lie = [], geo = H.model('katta').geometry, qx = new THREE.Quaternion(), qy = new THREE.Quaternion(), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1); let at = 0;
+  for (let i = 0; i < N; i++) { const m = new THREE.Mesh(geo, H.model('katta').material); m.name = 'hathiyar:ground'; m.visible = false; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; ctx.scene.add(m); lie.push({ on: false, m, id: '', n: 0, x: 0, y: 0, z: 0, wait: 0, t: 0 }); }
+  /** lies there until somebody walks over it. wait = seconds until he can pick it up (he has just thrown it away) */
+  function drop(id, rounds = 0, x = P.pos.x, y = P.pos.y, z = P.pos.z, wait = 0) {
+    if (!W[id]) return null; let o = lie.find(q => !q.on); if (!o) { o = lie[at]; at = (at + 1) % N; } const g = ctx.ground.at(x, z, y, 0.6).y, fl = M.inside?.now ? M.inside.floor?.(x, z, y) ?? -9 : -9, md = H.model(id), b = md.geometry.boundingBox; o.on = true; o.id = id; o.n = max(0, Math.round(rounds)); o.x = x; o.z = z; o.y = max(g + 0.036, fl); o.wait = wait; o.t = 0; o.m.geometry = md.geometry; qx.setFromAxisAngle(AZ, PI / 2 * (random() < 0.5 ? 1 : -1)); qy.setFromAxisAngle(AY, random() * 6.283).multiply(qx); o.m.matrix.compose(new THREE.Vector3(x, o.y + (b.max.x - b.min.x) / 2 + 0.002, z), qy, new THREE.Vector3(1, 1, 1)); o.m.matrixWorldNeedsUpdate = true; o.m.visible = true; return o;
+  }
+  function pick(o) { const had = H.has(o.id), w = W[o.id]; o.on = false; o.m.visible = false; H.give(o.id, o.n); H.snd.play('reload_in', o.x, o.y + 0.6, o.z, 0.6, 2.5); toast(had ? `${w.name}: ${o.n} goli mili.` : `${w.name} mil gayi${o.n ? `, ${o.n} goli` : ''}. ${H.list.indexOf(o.id) + 1} dabao.`, { icon: 'p:shop' }); ctx.events.emit('hathiyar', { id: o.id, n: o.n, why: 'mila' }); }
+  // ---------------------------------------------------------------------------------------------------------------- the seller
+  let man = null; const near = r => hypot(P.pos.x - SPOT.x, P.pos.z - SPOT.z) < r;
+  function here() { if (!near(130)) { if (man) man = castOf(ctx).drop(man); return; } if (!man) { man = castOf(ctx).add({ kind: 'jacket', x: SPOT.x, y: 0, z: SPOT.z, h: SPOT.h, seed: 0.37, k0: 1.02 }) ?? null; } }
+  const D = M.dukaan, pay = (n, why, fn) => ({ price: n, off: n > (M.money?.have ?? 0), run() { if (!M.money?.pay(n, why)) { D.say('dukaankadka', 'what'); toast(`Jeb mein sirf ${rs(M.money?.have ?? 0)}.`); return; } fn(); } });
+  function counter(api, C) {
+    const rows = Object.keys(W).filter(id => W[id].price > 0).map(id => H.has(id) ? { icon: 'check', name: `${W[id].name}, paas hai`, off: true, price: '', run() {} } : { icon: 'p:shop', name: W[id].name, ...pay(W[id].price, W[id].name, () => { H.give(id, W[id].mag * 2); api.say('dukaanbik', 'hand'); toast(`${W[id].name}, ${W[id].mag * 2} goli. ${H.list.indexOf(id) + 1} dabao.`); counter(api, C); }) });
+    rows.push({ icon: 'plus', name: 'Goliyan', run: () => ammo(api, C) }); if (M.jhola?.GOODS?.[VEST]) { const g = M.jhola.GOODS[VEST], on = M.asar?.worn?.vest === VEST || M.jhola.has(VEST); rows.push(on ? { icon: 'check', name: `${g.name}, paas hai`, off: true, price: '', run() {} } : { icon: 'p:clothes', name: g.name, ...pay(g.price, g.name, () => { if (!M.jhola.put(VEST, 1, g.price, 'buy')) { M.money.give(g.price, 'Wapas'); toast('Jhola bhara hai.'); return; } M.asar?.wear?.(VEST); api.say('dukaanbik', 'hand'); counter(api, C); }) }); }
+    api.show(rows, 'Bill nahi milega. Kisi ko bolna mat.');
+  }
+  function ammo(api, C) { const L = H.list, back = { icon: 'undo', name: 'Wapas', run: () => counter(api, C) }; if (!L.length) { api.show([back], 'Pehle hathiyar le lo.'); return; } api.show([...L.slice(0, 8).map(id => { const w = W[id], n = w.pellets > 1 ? 12 : max(12, w.mag * 2), cost = Math.max(120, Math.round(n * (w.kind === 'rifle' ? 60 : w.kind === 'shotgun' ? 70 : w.kind === 'smg' ? 32 : 40) / 10) * 10); return { icon: 'plus', name: `${w.name}: ${n} goli (${H.ammo(id)} hain)`, ...pay(cost, 'Goliyan', () => { H.ammo(id, n); api.say('dukaanbik', 'hand'); ammo(api, C); }) }; }), back], 'Ginti kar lo.'); }
+  const seat = { x: SPOT.x, y: 0, z: SPOT.z, h: SPOT.h, word: 'Mistri se kuchh lena hai', who: 'mistri', hands: {} }; D?.street?.(() => { if (!near(2.9) || H.off()) return null; if (man) { man.word = seat.word; man.hands ??= {}; } return { p: man ?? seat, id: 'mistri', name: SPOT.name }; }, (api, C) => { api.say('dukaandikha', 'hand'); counter(api, C); });
+  // ---------------------------------------------------------------------------------------------------------------- the page in the phone
+  let was = ''; const page = { title: 'Hathiyar', icon: 'target', name: () => H.list.length ? `Hathiyar, ${H.list.length}` : 'Hathiyar', paint(list, foot, star, fresh) {
+    if (fresh) was = ''; const L = H.list.slice(0, 7), now = JSON.stringify([L.map(id => [id, H.bag.get(id).mag, H.bag.get(id).left]), H.now]); if (now === was) return null; was = now; const rows = [], add = (ic, a, b, fn) => { rows.push(['', fn]); return h('button', { type: 'button', class: 'act good', onclick: fn }, key(rows.length), icon(ic), h('span', null, a), b ? h('b', null, b) : null); }; text(star, '');
+    clear(list, L.length ? L.map(id => { const o = H.bag.get(id); return add('p:shop', W[id].name + (H.now === id ? ', haath mein' : ''), `${o.mag} / ${o.left}`, () => { M.phone.toggle(false); H.draw(H.now === id ? '' : id); }); }) : h('p', { class: 'wait' }, 'Abhi koi hathiyar nahi.')); list.append(add('pin', 'Mistri ka rasta, Sabzi Mandi ke peeche', '', () => { M.phone.toggle(false); M.ui?.go?.(SPOT.x, SPOT.z, 'Mistri'); }));
+    while (rows.length < 8) rows.push(null); const back = () => M.phone.turn(null); rows[8] = ['', back]; list.append(h('button', { type: 'button', class: 'act good', onclick: back }, key(9), icon('undo'), h('span', null, 'Wapas'))); text(foot, 'Right click nishana, left click goli, R reload, Tab badlo.'); return rows; } }; ctx.events.on('ready', () => M.phone?.page?.(page));
+  let tick = 0; return {
+    SPOT, drop, lie, get man() { return man; }, counter, here,
+    update(dt) { if ((tick -= dt) > 0) return; const d = 0.12 - tick; tick = 0.12; here(); const foot = P.mode === 'walk'; for (const o of lie) { if (!o.on) continue; o.t += d; if (o.wait > 0) o.wait -= d; const r = hypot(o.x - P.pos.x, o.z - P.pos.z); o.m.visible = r < 90; if (foot && o.wait <= 0 && r < 0.85 && abs(o.y - P.pos.y) < 0.9 && !B.act) pick(o); else if (o.t > 900 && r > 60) { o.on = false; o.m.visible = false; } } },
+  };
+}

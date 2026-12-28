@@ -1,0 +1,2 @@
+All voices of the people are made by a computer, nobody real speaks here and nobody real was imitated.
+Made on the maker's own Mac with Maya 2 Native by Maya Research (Apache License 2.0, https://huggingface.co/maya-research/maya2-native), built on Qwen3 (Apache License 2.0), sound by the Mimi codec of Kyutai (CC BY 4.0, https://huggingface.co/kyutai/mimi). The voices are the synthetic personas that come with the model.

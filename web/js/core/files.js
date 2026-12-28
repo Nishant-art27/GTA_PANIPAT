@@ -1,0 +1,27 @@
+// Written by pipeline/squeeze.mjs, never by hand: the big files the game waits for, [version, bytes, version of the source]
+export const FILES = {
+  "data/buildings.pack.gz": ["98539af602",5731537,"61ef677529"],
+  "data/nature.pack.gz": ["425d1bf7d1",2222863,"e6a49a1591"],
+  "data/lights.pack.gz": ["611f9583ba",1796893,"419465be3c"],
+  "data/roads.json.gz": ["5f28cdc635",1278185,"381c94d75c"],
+  "assets/buildings/facade.bin.gz": ["ce6224c405",9341404,"8579c39474"],
+  "assets/bike/bike.pack.gz": ["23adbcb953",2147174,"575e744a54"],
+  "assets/bike/hero.pack.gz": ["b37b02bd64",2912295,"744aec08d9"],
+  "data/grid/0.pack.gz": ["b9cdfd224e",379946,"e5eea9293c"],
+  "data/grid/1.pack.gz": ["af8774dd4b",420877,"e5eea9293c"],
+  "data/grid/2.pack.gz": ["9e753aa14e",423569,"e5eea9293c"],
+  "data/grid/3.pack.gz": ["881a4e8e58",361281,"e5eea9293c"],
+  "data/grid/4.pack.gz": ["6f442e3b89",392072,"e5eea9293c"],
+  "data/grid/5.pack.gz": ["5af32c4dca",404360,"e5eea9293c"],
+  "data/grid/6.pack.gz": ["275ba92994",324738,"e5eea9293c"],
+  "data/grid/7.pack.gz": ["a2bbd4512f",410235,"e5eea9293c"],
+  "data/grid/8.pack.gz": ["ac439e5a05",402758,"e5eea9293c"],
+  "data/grid/9.pack.gz": ["5970b76daa",368059,"e5eea9293c"],
+  "data/grid/10.pack.gz": ["d0122dab67",333090,"e5eea9293c"],
+  "data/grid/11.pack.gz": ["6901b59197",454925,"e5eea9293c"],
+  "data/grid/12.pack.gz": ["1f72f3da9c",388526,"e5eea9293c"],
+  "data/grid/13.pack.gz": ["f6b3696b9f",441202,"e5eea9293c"],
+  "data/grid/14.pack.gz": ["0510591ae2",385749,"e5eea9293c"],
+  "data/grid/15.pack.gz": ["0067c13496",396912,"e5eea9293c"],
+  "assets/traffic/models.pack.gz": ["b95e604479",9834221]
+};

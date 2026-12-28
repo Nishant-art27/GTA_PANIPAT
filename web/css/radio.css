@@ -1,0 +1,10 @@
+/* The radio (js/city/radio.js): a small plate beside the speed dial with the song, below it what RJ Babli says. Colours of hud.css. */
+#hud .radio{position:absolute;right:calc(var(--edge-r) + var(--dial) + .75rem);bottom:var(--edge-b);max-width:min(23rem,40vw);padding:.5rem .85rem .55rem;border-radius:.6rem;text-align:left;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s;contain:layout style}
+#hud .radio.on{opacity:1;visibility:visible;transition:opacity .22s}#hud.onfoot .radio{right:var(--edge-r)} /* no speed dial then */
+.radio .top{display:flex;align-items:center;gap:.65rem}.radio .names{display:flex;flex-direction:column}.radio .t{font-size:1.14rem;font-weight:700;line-height:1.2;white-space:nowrap}.radio .names span{font-size:.96rem;color:var(--soft);line-height:1.25;white-space:nowrap}
+.radio .eq{display:flex;align-items:flex-end;gap:.16rem;height:1.35rem;flex:none}.radio .eq b{width:.24rem;height:100%;background:var(--go);transform-origin:0 100%;transform:scaleY(.3);animation:eq .64s infinite alternate ease-in-out}.radio .eq b:nth-child(2){animation-duration:.42s}.radio .eq b:nth-child(3){animation-duration:.53s}.radio .eq b:nth-child(4){animation-duration:.37s}
+.radio:not(.on) .eq b,.radio.off .eq b,.radio.speaks .eq b{animation-play-state:paused}.radio.off .eq{opacity:.35}@keyframes eq{to{transform:scaleY(1)}}
+.radio p{display:none;margin:.38rem 0 0;padding-top:.38rem;border-top:1px solid var(--line);font-size:1.04rem;font-weight:600;line-height:1.28;text-wrap:pretty}.radio.speaks p{display:block}.radio p::before{content:"RJ Babli: ";color:var(--soft);font-weight:700}
+#hud.mapping .radio{visibility:hidden}#hud.touch .radio{right:var(--edge-r);bottom:auto;top:7.4rem;max-width:min(25rem,calc(66vw - 12.8rem))}
+@media(max-width:46rem){#hud .radio{right:var(--edge-r);bottom:calc(var(--edge-b) + var(--dial) + .8rem);max-width:78vw}}
+@media(prefers-reduced-motion:reduce){.radio .eq b{animation:none;transform:scaleY(.6)}#hud .radio{transition:none}}

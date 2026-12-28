@@ -1,0 +1,7 @@
+Interface of Panipat Ride
+
+anek.woff2   Anek Latin and Anek Devanagari by Ek Type, Copyright 2022 The Anek Project Authors (https://github.com/EkType/Anek)
+             SIL Open Font License 1.1, full text in OFL.txt. Subset to Latin and Devanagari, weight and width axes kept, vertical metrics aligned.
+Shop icons   Maki by Mapbox (https://github.com/mapbox/maki) and Temaki by Bryan Housel and contributors (https://github.com/rapideditor/temaki), both CC0 1.0. Paths are in web/js/ui/icons.js.
+Line icons   own drawings: own work (terms: COPYRIGHT.txt)
+icon.svg     own drawing: own work (terms: COPYRIGHT.txt)

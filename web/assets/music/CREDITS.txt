@@ -1,0 +1,1 @@
+All pieces in this folder were composed for this game and worked out on this Mac by tools/audio/music (bake.mjs). No recordings, no samples, nothing borrowed from other music.

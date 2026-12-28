@@ -1,0 +1,5 @@
+day_base.bin, day_detail.webp: composed from two photographs by Poly Haven (https://polyhaven.com), licence CC0 1.0:
+  "Kloofendal 43d Clear (Pure Sky)" for the clear air and "Kloofendal 38d Partly Cloudy (Pure Sky)" for the clouds.
+  Upper half only, stored as a small HDR base (256 x 64, half float) and an 8-bit detail map (log2 ratio to the base).
+Stars: positions and brightness of the brighter stars from public astronomical catalogues (facts, no licence); the faint ones are random.
+Ambient occlusion follows Intel's XeGTAO (MIT). AgX curve fit by Benjamin Wrensch (MIT). ACES fit by Stephen Hill (MIT).

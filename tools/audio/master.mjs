@@ -1,0 +1,21 @@
+// Makes a recorded line ready for the loudspeakers of a laptop, once and carefully, so that the game has nothing left to do to it (web/js/bike/audio.js only plays it):
+//   no rumble; the tone of every VOICE brought near one good speech spectrum (a dull voice gets its consonants back, a thin one its chest; at most 6 dB, the same for all lines of a voice, so he stays himself); loud and quiet syllables brought
+//   together a little; one loudness for all (LOUD), the highest samples held under TOP by a limiter that looks ahead, so nothing is cut off or squeezed.
+//   master(x, rate, eq) -> samples; tone(list of { x, rate }, man) -> eq = [[Hz, dB], ..]; levels(x, rate) = dB per octave against 500 Hz
+import { measure } from './measure.mjs';
+export const LOUD = -14.5, TOP = 0.89, BANDS = [125, 250, 500, 1000, 2000, 4000, 8000];
+/** octave levels against 500 Hz: between ordinary and raised speech (ANSI S3.5), a little clearer above 2 kHz */
+export const GOOD = { 125: -7, 250: -2, 500: 0, 1000: -4, 2000: -8, 4000: -12, 8000: -17 };
+const { sin, cos, sqrt, PI, abs, max, min, log10, exp } = Math;
+function run(x, [b0, b1, b2, a0, a1, a2]) { const y = new Float32Array(x.length); let u = 0, v = 0, p = 0, q = 0; for (let i = 0; i < x.length; i++) { const s = x[i], o = (b0 * s + b1 * u + b2 * v - a1 * p - a2 * q) / a0; v = u; u = s; q = p; p = o; y[i] = o; } return y; }
+const high = (f, r, Q = 0.707) => { const w = 2 * PI * f / r, a = sin(w) / 2 / Q, c = cos(w); return [(1 + c) / 2, -(1 + c), (1 + c) / 2, 1 + a, -2 * c, 1 - a]; }, band = (f, r, Q = 1.2) => { const w = 2 * PI * f / r, a = sin(w) / 2 / Q, c = cos(w); return [a, 0, -a, 1 + a, -2 * c, 1 - a]; }, bell = (f, r, g, Q = 1) => { const A = 10 ** (g / 40), w = 2 * PI * f / r, a = sin(w) / 2 / Q, c = cos(w); return [1 + a * A, -2 * c, 1 - a * A, 1 + a / A, -2 * c, 1 - a / A]; };
+export function levels(x, r) { const e = {}; for (const f of BANDS) { const y = run(run(x, band(f, r)), band(f, r)); let s = 0; for (const v of y) s += v * v; e[f] = 10 * log10(s / x.length * 1 + 1e-12); } const z = e[500]; for (const f of BANDS) e[f] -= z; return e; }
+export function tone(list, man) { const m = {}; for (const f of BANDS) m[f] = 0; for (const q of list) { const l = levels(q.x, q.rate); for (const f of BANDS) m[f] += l[f] / list.length; } return BANDS.filter(f => f !== 500 && (man || f > 125)).map(f => { let g = 0.7 * (GOOD[f] - m[f]); g = max(f < 300 && man ? 0 : f < 1000 ? -3 : -1.5 /* bright is clear: only the edge is taken off */, min(6, g)); return [f, +g.toFixed(1)]; }).filter(q => abs(q[1]) > 0.4); }
+export function master(x, rate, eq = []) {
+  let y = run(run(x, high(75, rate)), high(75, rate)); for (const [f, g] of eq) y = run(y, bell(f, rate, g)); const g0 = 10 ** ((-20 - measure({ x: y, rate }).lufs) / 20); y = y.map(v => v * g0);
+  { // evenness: 2.2 to 1 above -26 dB, hears 5 ms ahead
+    const at = 1 - exp(-1 / (0.006 * rate)), re = 1 - exp(-1 / (0.13 * rate)), L = 0.005 * rate | 0, o = new Float32Array(y.length); let e = 0; for (let i = 0; i < y.length; i++) { const s = (y[min(y.length - 1, i + L)] ?? 0) ** 2; e += (s - e) * (s > e ? at : re); const d = 10 * log10(e + 1e-12) + 26; o[i] = y[i] * (d > 0 ? 10 ** (-d * (1 - 1 / 2.2) / 20) : 1); } y = o; }
+  for (let n = 0; n < 3; n++) { const m = measure({ x: y, rate }), g = 10 ** ((LOUD - m.lufs) / 20); if (abs(20 * log10(g)) < 0.3 && m.peak <= TOP + 0.01) break; y = limit(y.map(v => v * g), rate); } return y;
+}
+/** nothing over TOP: the gain goes down in the 4 ms before a high sample and comes back within 60 ms */
+function limit(x, rate) { const L = 0.004 * rate | 0, n = x.length, need = new Float32Array(n), g = new Float32Array(n), q = []; for (let i = 0; i < n; i++) need[i] = min(1, TOP / (abs(x[i]) + 1e-9)); let h = 0; for (let i = 0, j = 0; i < n; i++) { for (; j < n && j <= i + L; j++) { while (q.length > h && need[q[q.length - 1]] >= need[j]) q.pop(); if (q.length < h) h = q.length; q.push(j); } while (q[h] < i - 0) h++; g[i] = need[q[h]]; if (h > 4096) { q.splice(0, h); h = 0; } } const re = 1 - exp(-1 / (0.06 * rate)), at = 1 - exp(-1 / (0.0009 * rate)); let k = 1; const o = new Float32Array(n); for (let i = 0; i < n; i++) { k += (g[i] - k) * (g[i] < k ? at : re); o[i] = max(-0.97, min(0.97, x[i] * k)); } return o; }

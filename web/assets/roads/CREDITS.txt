@@ -1,0 +1,4 @@
+Road textures. Colour, normal, roughness and ambient occlusion maps from Poly Haven (polyhaven.com), all CC0 1.0 (public domain):
+asphalt_02 (Rob Tuytel), asphalt_04 (Jenelle van Heerden, Sergej Majboroda), cracked_concrete_02 (Charlotte Baglioni), dirt_floor (eye-candy.xyz), gravelly_sand (Dario Barresi), concrete_wall_006 (Dario Barresi, Charlotte Baglioni)
+Zigzag paver blocks, crack / oil / sand masks: made for this project by pipeline/build_roadtex.py.
+Rectangular and hexagon paver blocks: made for this project by src/make_pavers.py.

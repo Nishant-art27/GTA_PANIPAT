@@ -1,0 +1,26 @@
+// The sounds of the wrestling pit, worked out in code: a dhol that drives the fight on, the crowd murmuring, shouting, sighing. No recording. No Web Audio in here; samples() works in a worker of its own.
+const { sin, cos, exp, PI, min, max, floor, abs, sqrt } = Math, TAU = 2 * PI; export const RATE = 24000;
+const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const level = (d, r) => { let s = 0, p = 0; for (const v of d) { s += v * v; p = max(p, abs(v)); } const k = min(r / (sqrt(s / d.length) || 1), 0.95 / (p || 1)); for (let i = 0; i < d.length; i++) d[i] *= k; return d; };
+/** four bars at 116 beats a minute, only the drum: deep hand and thin stick. Played faster when it gets tight (playbackRate) */
+export function dhol() {
+  const BEAT = 60 / 116, n = floor(RATE * BEAT * 16), d = new Float32Array(n), R = rng(3), hit = (t0, f0, f1, dec, g, noise, nd) => { const i0 = floor(t0 * RATE), L = floor(RATE * dec * 6); let ph = 0, lp = 0; for (let i = 0; i < L; i++) { const t = i / RATE; ph += (f1 + (f0 - f1) * exp(-t / 0.02)) / RATE; lp += (R() * 2 - 1 - lp) * 0.6; d[(i0 + i + n) % n] += g * (sin(TAU * ph) * exp(-t / dec) + 0.4 * sin(TAU * ph * 1.59) * exp(-t / dec * 2) + lp * noise * exp(-t / nd)) * min(1, i / 14); } };
+  for (let b = 0; b < 4; b++) for (let e = 0; e < 16; e++) { const t = (b * 4 + e / 4 + (e % 4 === 2 ? 0.03 : 0)) * BEAT + (R() - 0.5) * 0.005, deep = [0, 3, 6, 8, 11, 14].includes(e) || b === 3 && e > 11; if (deep) hit(t, 165, 82, 0.12, e % 8 === 0 ? 1.1 : 0.8, 0.3, 0.010); if (e % 2 === 0 || e % 4 === 3 || b === 3 && e > 9) hit(t + 0.002, 610, 440, 0.017, (e % 4 === 0 ? 0.5 : 0.32) * (0.85 + 0.3 * R()), 1.1, 0.006); }
+  for (let i = 0; i < n; i++) d[i] = Math.tanh(d[i] * 1.2); return level(d, 0.17);
+}
+/** many throats together. shape(u) = loudness, f(u) = how the pitch goes, open = 'a' or 'o' */
+function throats(sec, count, seed, shape, f, vowels, loop) {
+  const n = floor(RATE * sec), d = new Float32Array(n), R = rng(seed);
+  for (let v = 0; v < count; v++) {
+    const base = R() < 0.18 ? 270 + 90 * R() : 125 + 95 * R(), late = loop ? 0 : 0.22 * R(), g = 0.4 + 0.6 * R(), far = 0.25 + 0.5 * R(), M = vowels[floor(R() * vowels.length)], co = [], st = [0, 0, 0, 0, 0, 0], rate = 3.1 + 2.4 * R(), p1 = R() * 6, wob = R() * 6; let ph = R(), lp = 0;
+    for (let q = 0; q < 3; q++) { const w = TAU * M[q] * (0.92 + 0.16 * R()) / RATE, r = exp(-PI * [110, 130, 200][q] / RATE); co.push([2 * r * cos(w), -r * r, (1 - r) * 1.6]); }
+    for (let i = 0; i < n; i++) { const t = i / RATE, u = loop ? i / n : max(0, min(1, (t - late) / (sec - 0.25))); let a = shape(u) * g; if (loop) { const s = sin(TAU * floor(rate * sec) * u + p1), z = sin(TAU * (1 + v % 3) * u + wob); a *= max(0, s) * max(0, z); } if (a < 1e-4) { st.fill(0); continue; } ph += base * f(u, v) * (1 + 0.02 * sin(TAU * 5.3 * t + wob)) / RATE; if (ph >= 1) ph -= 1; const src = (ph < 0.6 ? sin(PI * ph / 0.6) ** 2 : -0.5 * exp(-(ph - 0.6) * 16)) + (R() - 0.5) * 0.35; let y = 0; for (let q = 0; q < 3; q++) { const o = co[q][2] * src + co[q][0] * st[2 * q] + co[q][1] * st[2 * q + 1]; st[2 * q + 1] = st[2 * q]; st[2 * q] = o; y += o * [1, 0.8, 0.4][q]; } lp += (y - lp) * far; d[i] += lp * a; } }
+  return d; }
+const A = [760, 1180, 2550], O = [480, 860, 2450], E = [500, 1800, 2500];
+export const roar = k => level(throats(2.6, 34, 11 + k, u => min(1, u / 0.07) * (1 - u) ** 0.8, (u, v) => 1.1 + 0.35 * sin(PI * min(1, u * 1.4)) + 0.1 * (v % 3), [A, A, E]), 0.17), sigh = () => level(throats(1.7, 26, 5, u => min(1, u / 0.1) * (1 - u) ** 1.2, u => 1.25 - 0.5 * u, [O, O, A]), 0.13), murmur = () => level(throats(6, 26, 21, () => 1, (u, v) => 1 + 0.15 * sin(TAU * (2 + v % 4) * u), [A, O, E], true), 0.10);
+/** a body on loose earth */
+export function slam() { const R = rng(9), n = floor(RATE * 0.6), d = new Float32Array(n); let ph = 0, a = 0, b = 0; for (let i = 0; i < n; i++) { const t = i / RATE; ph += (46 + 90 * exp(-t / 0.018)) / RATE; const w = R() * 2 - 1; a += (w - a) * 0.12; b += (w - b) * 0.45; d[i] = sin(TAU * ph) * exp(-t / 0.075) + a * 1.6 * exp(-t / 0.05) + b * 0.22 * exp(-t / 0.16); } return level(d, 0.22); }
+/** the flat hand on the thigh */
+export function slap() { const R = rng(4), n = floor(RATE * 0.16), d = new Float32Array(n); let a = 0; for (let i = 0; i < n; i++) { const t = i / RATE; a += (R() * 2 - 1 - a) * 0.5; d[i] = a * exp(-t / 0.012) + 0.5 * sin(TAU * 320 * t) * exp(-t / 0.02); } return level(d, 0.12); }
+let got = null; export const samples = () => got ??= new Promise((ok, no) => { const w = new Worker(new URL('./dangal_sound.js', import.meta.url), { type: 'module' }); w.onmessage = e => { w.terminate(); ok(e.data); }; w.onerror = e => { w.terminate(); no(new Error('dangal sound: ' + e.message)); }; w.postMessage(0); });
+if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) self.onmessage = () => { const o = { dhol: dhol(), roar0: roar(0), roar1: roar(1), sigh: sigh(), murmur: murmur(), slam: slam(), slap: slap() }; self.postMessage(o, Object.values(o).map(a => a.buffer)); };

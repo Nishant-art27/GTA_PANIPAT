@@ -1,0 +1,191 @@
+{
+ "about": "Traffic signals of Panipat. The owner named nine junctions (24 Dec 2026); data/work/board/GAME_places.md says where they are and how sure that is. near / also = road nodes [x, z] in metres. state = works | off | police: what the app starts with, the owner can change it in the settings (confirmed: true once the owner has said it). said = where the state comes from. men = by day traffic police stand there. Subhash Chowk is missing: nobody could find it yet.",
+ "byRule": false,
+ "known": [
+  {
+   "name": "Red Light Chowk",
+   "aka": "Lal Batti Chowk",
+   "src": "name",
+   "near": [
+    -133,
+    -485
+   ],
+   "also": [
+    [
+     -97,
+     -478
+    ]
+   ],
+   "together": [
+    [
+     "north",
+     "south"
+    ]
+   ],
+   "state": "works",
+   "men": 1,
+   "said": "By day about ten police direct the traffic, none at night (Amar Ujala, 22 Dec 2024). No report about the lamps.",
+   "why": "OpenStreetMap bus stop 8120310622 carries this name",
+   "man": [
+    -128.9,
+    -480.7
+   ],
+   "avoid": [
+    [
+     -129,
+     -498.5,
+     -129,
+     -462.5,
+     0.4
+    ],
+    [
+     -102,
+     -498.5,
+     -102,
+     -462.5,
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Sanoli Chowk",
+   "aka": "Sanjay Chowk",
+   "src": "owner",
+   "near": [
+    90,
+    478
+   ],
+   "state": "works",
+   "men": 1,
+   "said": "By day five or six police (Amar Ujala, 22 Dec 2024). No report about the lamps.",
+   "why": "crossing of GT Road, Sanoli Road and Jatal Road; 56 addresses call it Sanjay Chowk. That the owner means this one is likely, not confirmed",
+   "man": [
+    95.3,
+    476.2
+   ]
+  },
+  {
+   "name": "Gohana Chowk",
+   "aka": "Gohana Mod",
+   "src": "photo",
+   "near": [
+    262,
+    962
+   ],
+   "state": "works",
+   "men": 1,
+   "said": "By day five or six police (Amar Ujala, 22 Dec 2024). No report about the lamps.",
+   "why": "owner's three pictures of 24 Dec 2026",
+   "poles": [
+    {
+     "x": 287.2,
+     "z": 971.4,
+     "looks": 0,
+     "for": "south",
+     "h": 4.25
+    },
+    {
+     "x": 260.4,
+     "z": 961.8,
+     "looks": 90,
+     "for": "south",
+     "h": 4.25
+    },
+    {
+     "x": 260.4,
+     "z": 961.8,
+     "looks": 250,
+     "for": "east",
+     "h": 4.25,
+     "why": "second head on the same post for the road from Gohana: estimated"
+    }
+   ],
+   "man": [
+    274.5,
+    965.2
+   ]
+  },
+  {
+   "name": "Anaj Mandi Chowk",
+   "src": "owner",
+   "near": [
+    634,
+    2599
+   ],
+   "state": "off",
+   "said": "Not working (Amar Ujala, 3 Dec 2022, 29 Jun 2026 and 15 Oct 2026).",
+   "man": [
+    634.0,
+    2598.9
+   ]
+  },
+  {
+   "name": "Siwah Chowk",
+   "src": "owner",
+   "near": [
+    1248,
+    5398
+   ],
+   "also": [
+    [
+     1293,
+     5398
+    ]
+   ],
+   "state": "works",
+   "said": "No report.",
+   "why": "likely place: the village road under the raised GT Road beside the new bus stand",
+   "man": [
+    1243.4,
+    5404.0
+   ]
+  },
+  {
+   "name": "Sector 13/17 Chowk",
+   "src": "owner",
+   "near": [
+    -47,
+    -3521
+   ],
+   "state": "off",
+   "said": "Not working (Amar Ujala, 15 Oct 2026).",
+   "why": "likely place: the main road of the sector meets the GT Road",
+   "man": [
+    -47.3,
+    -3520.9
+   ]
+  },
+  {
+   "name": "Mini Secretariat",
+   "src": "owner",
+   "near": [
+    -119,
+    -1634
+   ],
+   "state": "off",
+   "low": 1,
+   "said": "Not working (Amar Ujala, 29 Jun 2026, with a picture).",
+   "why": "likely place: of the two crossings beside the secretariat the one with the bigger roads",
+   "man": [
+    -100.6,
+    -1629.4
+   ]
+  },
+  {
+   "name": "Tehsil Mor",
+   "aka": "Tehsil Camp Mor",
+   "src": "owner",
+   "near": [
+    -105,
+    -1820
+   ],
+   "state": "off",
+   "said": "Not working (Amar Ujala, 29 Jun 2026).",
+   "man": [
+    -105.0,
+    -1819.9
+   ]
+  }
+ ],
+ "not": []
+}

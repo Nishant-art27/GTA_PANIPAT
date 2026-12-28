@@ -1,0 +1,32 @@
+{
+ "origin": {
+  "lat": 29.39,
+  "lon": 76.97,
+  "mLat": 110842.24030469179,
+  "mLon": 97070.86444682122
+ },
+ "bounds": [
+  -6795,
+  -8867,
+  6795,
+  7759
+ ],
+ "tile": 250,
+ "spawn": {
+  "x": -112,
+  "z": 3825.8,
+  "heading": 1.6895,
+  "label": "Vikas Nagar"
+ },
+ "attribution": [
+  "© OpenStreetMap contributors (ODbL)",
+  "Overture Maps Foundation",
+  "Google Open Buildings (CC BY 4.0)",
+  "Microsoft ML Buildings (ODbL)",
+  "Google Open Buildings 2.5D Temporal (CC BY 4.0)",
+  "Foursquare OS Places (Apache-2.0)",
+  "Contains modified Copernicus Sentinel data",
+  "ESA WorldCover 2021 (CC BY 4.0)",
+  "Tree heights: Meta / World Resources Institute (CC BY 4.0)"
+ ]
+}

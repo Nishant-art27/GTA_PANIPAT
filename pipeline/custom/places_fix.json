@@ -1,0 +1,176 @@
+{
+ "note": "Corrections by MAP to names of the open data, 24 Dec 2026. Every one was checked against a second source or the satellite picture; the reason stands beside it. points: name -> [lon,lat]; names: old -> new; groups: name -> kind; drop: name -> reason; add: places that only OpenStreetMap or the press knows.",
+ "places_fix": {
+  "points": {
+   "Amar Bhawan Chowk": [
+    76.9742958,
+    29.3885024
+   ],
+   "Panipat Toll plaza": [
+    76.9700412,
+    29.433386
+   ],
+   "Salar Gunj Gate": [
+    76.9729154,
+    29.3969288
+   ],
+   "Kala Amb": [
+    77.0212924,
+    29.3961709
+   ],
+   "Red Light Chowk": [
+    76.9688153,
+    29.3943485
+   ],
+   "Dargah Hazrat Bu Ali Shah Qalandar": [
+    76.9793643,
+    29.3921652
+   ],
+   "Kabuli Bagh Mosque": [
+    76.9892849,
+    29.3959725
+   ],
+   "Tomb of Ibrahim Lodi": [
+    76.9728639,
+    29.4015389
+   ],
+   "Devi Mandir": [
+    76.9752539,
+    29.3999962
+   ],
+   "Panipat Junction": [
+    76.963922,
+    29.3903609
+   ],
+   "District Court": [
+    76.9674452,
+    29.4028471
+   ],
+   "Panipat Museum": [
+    76.9539602,
+    29.3566734
+   ],
+   "Fun City Mall": [
+    76.97,
+    29.4107953
+   ],
+   "Unity One Mall": [
+    76.97,
+    29.4107953
+   ],
+   "Mittal Mega Mall": [
+    76.9836498,
+    29.376359
+   ],
+   "Bhim Sen Sachar Civil Hospital": [
+    76.970886,
+    29.3998609
+   ],
+   "Mini Secretariat": [
+    76.9673731,
+    29.4040741
+   ],
+   "Shivaji Stadium": [
+    76.9552685,
+    29.3897293
+   ]
+  },
+  "points_why": {
+   "Amar Bhawan Chowk": "the open data had it at the address of a shop, 135 m west of the junction",
+   "Panipat Toll plaza": "two mapped toll booths and the blue canopy on the picture; the open data had it 1.2 km further south",
+   "all others": "outline of the building on the satellite picture, measured by AUDIT and compared with a second source where there is one"
+  },
+  "names": {
+   "Panipat Bus Stand": "Old Bus Stand"
+  },
+  "names_why": {
+   "Panipat Bus Stand": "the buses go from Sewah now; the old stand is the charging depot of the city e-buses (Tribune, 2025; question in the Haryana Assembly)"
+  },
+  "groups": {
+   "Malik Plaza": "office",
+   "Aam Amrood Ka Bag": "park",
+   "Mahiwal Gas Godown": "shop",
+   "Institute of Hotel Management": "school",
+   "Hartron Model Town": "school",
+   "Banquet Hall Malik Grand Plaza": "hotel",
+   "Zeba Automation PVT LTD": "factory",
+   "Panipat Truck Union": "office",
+   "Ugra Kheri Johad": "park",
+   "Arya Varishth Madhyamik Vidyalay Play Ground": "park",
+   "Chahal Complex": "office",
+   "Bully Swimming and Snooker": "gym",
+   "Ad Sports Cricket Box": "gym",
+   "Third Umpire": "gym",
+   "Happiee Hoppers": "shop",
+   "Himalaya Wellness Store": "medical",
+   "Jain Sthanak": "temple"
+  },
+  "drop": {
+   "Kala Amb Tree Site": "stands in the middle of a colony; four other records put the memorial 2.7 km further north-east",
+   "Panipat Battle Field": "same place as Kala Amb and the Battle Field Memorial",
+   "Ibrahim Lodhi's grave": "same place as Tomb of Ibrahim Lodi",
+   "Panipat railway station": "same place as Panipat Junction",
+   "Panipat Old bus stand": "same place as the old bus stand",
+   "Bus Stand Siwah Village": "same place as Panipat Bus Stand (Sewah)",
+   "Nagar nigam panipat": "two other records put the Municipal Corporation at Palika Bazaar",
+   "Ahuja Punjabi Dhaba, Toll Plaza": "address says toll plaza, the pin is 5.8 km away from it",
+   "Kabuli Bagh Masjid": "2.2 km away from the mosque",
+   "Kabuli Bagh": "same place as Kabuli Bagh Mosque",
+   "Shrine of Hazrat Bu-Ali Shah Qalandar": "same place as Dargah Hazrat Bu Ali Shah Qalandar",
+   "Judicial Complex District Courts": "same place as District Court",
+   "Civil Hospital": "same hospital as Bhim Sen Sachar Civil Hospital, pin 140 m beside it",
+   "General Hospital": "same hospital as Bhim Sen Sachar Civil Hospital",
+   "Choura Bazaar": "stands in bazaars.json as Chaura Bazaar",
+   "Panipat Taraf Makhdum Zadgan": "name of a revenue estate, not of an office",
+   "Yash Farm Sewah": "nobody can say what it is",
+   "Sir Chhotu Ram Heritage School": "address says Nangal Kheri, Vikas Nagar; it stands there already as Shri Chotu Ram Heritage School",
+   "Hotel Skylark Tourist Resorts": "three other records put the Skylark 1.9 km further south",
+   "RS Paints And Hardware Store Gohana": "address in the town of Gohana",
+   "Arora Cancer Hospital": "address says Sanoli Road near Chandni Bagh, the pin is 4 km away from there",
+   "Aniraj Enterprises": "address says Vikas Nagar opposite NFL, the pin is the default point of a geocoder",
+   "K.R. Mangalam World School": "address says Ansals Sushant City; the pin is the default point of the town"
+  },
+  "add": [
+   {
+    "name": "Panipat Bus Stand",
+    "grp": "bus",
+    "cat": "bus_station",
+    "at": [
+     76.9814143,
+     29.3416159
+    ],
+    "src": "OpenStreetMap way 1318750311 (Haryana Roadways); buses on the satellite picture"
+   },
+   {
+    "name": "Kos Minar (Taraf Afghan)",
+    "grp": "landmark",
+    "cat": "monument",
+    "at": [
+     76.9813731,
+     29.3704407
+    ],
+    "src": "Mughal milestone, ASI list N-HR-74, survey map of AIIS; cone, shadow and round kerb on the satellite picture"
+   },
+   {
+    "name": "Kos Minar, Sewah",
+    "grp": "landmark",
+    "cat": "monument",
+    "at": [
+     76.9954196,
+     29.3345518
+    ],
+    "src": "Mughal milestone, found by LANDMARKS; small round object on the satellite picture"
+   },
+   {
+    "name": "Hemu Samadhi Sthal",
+    "grp": "landmark",
+    "cat": "monument",
+    "at": [
+     76.9256097,
+     29.3931937
+    ],
+    "src": "Shodapur, found by LANDMARKS; building with a green dome on the satellite picture. Its board calls it a dargah"
+   }
+  ]
+ }
+}

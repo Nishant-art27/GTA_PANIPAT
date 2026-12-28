@@ -1,0 +1,2 @@
+scene.json: own work (pipeline/vikas_place.py). Positions derived from OpenStreetMap (ODbL) lines, Google Open Buildings 2.5D Temporal (CC BY 4.0) heights and outlines traced by eye and program from satellite pictures; no picture is included.
+Heights and state of plot walls, gates, heaps, parked two-wheelers and pots are a typical design, not measured. No textures here: walls and quarters use the textures of assets/buildings.

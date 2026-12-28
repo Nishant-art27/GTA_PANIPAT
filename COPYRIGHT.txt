@@ -1,0 +1,19 @@
+PANIPAT RIDE
+Copyright (c) 2026, the maker of Panipat Ride.
+
+Everybody may play it, read the code, learn from it, change it and pass it on, free of charge, if
+  1. it stays free: nobody sells it, or a changed copy of it, or earns money with it,
+  2. it says who made it: "Panipat Ride, made by the maker of Panipat Ride" and this notice stay in every copy, and changes are named as changes. Nobody says that he made it himself.
+Whoever wants to use it for business asks first.
+
+The exact terms:
+- program code (web/js, web/css, web/index.html, pipeline, tools, server.mjs): PolyForm Noncommercial License 1.0.0, https://polyformproject.org/licenses/noncommercial/1.0.0
+- story, characters, dialogues, music, sounds, models, pictures and texts made for the game: Creative Commons BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+- recorded voices (web/assets/voice and web/assets/intro): only as part of this game, not to be taken out and used alone
+
+What belongs to others keeps its own terms:
+- web/data is made from OpenStreetMap and Microsoft building footprints and is therefore under the Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/ . It also contains Google Open Buildings (CC BY 4.0), Overture Maps, Foursquare OS Places (Apache 2.0) and the others named in web/data/meta.json
+- three.js (MIT, web/vendor/three/LICENSE), the typeface Anek (SIL Open Font License, web/assets/ui/OFL.txt)
+- textures and symbols that a CREDITS.txt in web/assets names with their source
+
+Names of real shops and places belong to their owners. Story, gangs and persons of the game are invented.

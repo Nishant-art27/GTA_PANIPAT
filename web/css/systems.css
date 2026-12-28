@@ -1,0 +1,23 @@
+/* Navigation marks, places nearby, weather, doors and saving (SYSTEMS). Colours and sizes come from hud.css. */
+/* ---------- marks on the map dial ---------- */
+.dial.map .marks{pointer-events:none}
+.marks .goal path,.marks .goal circle{fill:var(--go-fill);stroke:#fff;stroke-width:1.1;stroke-linejoin:round}.marks .goal .eye{fill:#fff;stroke:none}
+.marks .mine .sign,.marks .mine .tip{fill:#1f63b5;stroke:#fff;stroke-width:1;stroke-linejoin:round}.dial .marks .mine text{fill:#fff;font-size:8px;font-weight:800}
+.marks .kahani .kbg,.marks .kahani .tip{fill:#ffd21f;stroke:#15191d;stroke-width:1.1;stroke-linejoin:round}.dial .marks .kahani text{fill:#15191d;font-size:8px;font-weight:800}
+.marks .turn circle{fill:#fff;stroke:var(--go-fill);stroke-width:1.5}
+.marks .signal .box{fill:#15191d;stroke:#fff;stroke-width:.7}.marks .signal .r{fill:#ff4d43}.marks .signal .a{fill:#ffbf1f}.marks .signal .g{fill:#35d07a}
+.marks .tip,.marks .rim,.marks .away .spot{display:none}.marks .away .tip,.marks .away .rim{display:inline}
+/* ---------- the way on the big map ---------- */
+.maptop{flex-wrap:wrap;max-width:calc(100vw - 27.5rem)}
+.wayrest{display:flex;align-items:center;gap:.6rem;height:2.75rem;padding:0 .35rem 0 .85rem;border-radius:.7rem;font-weight:600;pointer-events:auto;box-sizing:border-box;max-width:min(34rem,100%)}.wayrest[hidden]{display:none}
+.wayrest span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wayrest .ico{flex:none;color:var(--go)}.maptop .wayrest .x{height:2.1rem;padding:0;align-self:center;border-radius:.45rem}.wayrest .x .ico{color:inherit}
+/* ---------- more lines in the settings ---------- */
+.settings .seg.many{flex-wrap:wrap;justify-content:flex-start}
+/* ---------- places nearby ---------- */
+.kinds{display:flex;flex:none;gap:.4rem;overflow-x:auto;padding:.55rem .8rem .1rem;scrollbar-width:none;overscroll-behavior:contain}.kinds::-webkit-scrollbar{display:none}
+.kinds button{display:flex;align-items:center;gap:.4rem;flex:none;height:2.05rem;padding:0 .75rem 0 .55rem;border-radius:.6rem;background:var(--wash);font-weight:600;font-size:.94rem;white-space:nowrap}.kinds button:hover{background:var(--wash2)}
+.kinds button[aria-pressed=true]{background:var(--ink);color:var(--solid)}.kinds .ico{width:1.05rem;height:1.05rem}
+/* ---------- saved games in the settings ---------- */
+.settings .slots .set{grid-template-columns:5.5rem 1fr;min-height:3.2rem}.settings .slots .set>div{gap:.45rem}.settings .slots .what{flex:1;min-width:0;display:grid;line-height:1.25;margin:0}.settings .slots small{color:var(--soft);font-size:.86em}.settings .slots .alt{min-height:2.1rem;padding:.1rem .8rem;white-space:nowrap}.settings .slots .alt.ask{background:#b3261e;color:#fff}
+/* yards of the gangs (red, his own green) and the police that is after him, on the small map */
+.marks .adda .abg{fill:#b3261c;stroke:#fff;stroke-width:1}.marks .adda.ours .abg{fill:#1f8f4e}.marks .adda .af{fill:#fff;stroke:#fff;stroke-width:.9;stroke-linejoin:round}.marks .thana circle{stroke:#fff;stroke-width:.8}.marks .thana .tr{fill:#e0261c}.marks .thana .tb{fill:#1f63d8;animation:thanablink .5s steps(2) infinite}@keyframes thanablink{50%{opacity:0}}

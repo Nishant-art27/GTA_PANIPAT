@@ -1,0 +1,4 @@
+SHOPS AND SIGNBOARDS (web/js/world/shops*.js)
+No downloaded pictures, models, fonts or logos are used. Signboards, shop interiors, goods and vehicles are drawn by our own code while the app runs.
+Shop names, categories, addresses and positions come from data/places.json (sources and licences: data/meta.json). Letters use fonts installed on the computer.
+Well-known company names are written as plain text in their usual colours; no logo is copied.

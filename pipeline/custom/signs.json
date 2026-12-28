@@ -1,0 +1,261 @@
+{
+ "about": "Texts for pipeline/build_signs.mjs. Names come from the map data (areas.json, roads.json, bazaars.json, OpenStreetMap), the Hindi spelling is ours. 'to' = where the roads of a crossing lead (by the names of the roads and the course of the national highways). Where the boards stand is estimated.",
+ "names": {
+  "Kabri": "काबड़ी",
+  "Noorwala": "नूरवाला",
+  "Babarpur": "बाबरपुर",
+  "Badauli": "बड़ौली",
+  "Binjhol": "बिंझौल",
+  "Faridpur": "फरीदपुर",
+  "Jatal": "जाटल",
+  "Kachrauli": "कचरौली",
+  "Mahmadpur": "महमदपुर",
+  "Mehrana": "मेहराना",
+  "Shodapur": "शोदापुर",
+  "Sithana": "सिठाना",
+  "Siwah": "सिवाह",
+  "Paliwal Nagar": "पालीवाल नगर",
+  "Mahavir Colony": "महावीर कॉलोनी",
+  "Geeta Colony": "गीता कॉलोनी",
+  "Weavers Colony": "वीवर्स कॉलोनी",
+  "Sector 25": "सेक्टर 25",
+  "Sector 12": "सेक्टर 12",
+  "Sector 11": "सेक्टर 11",
+  "Yamuna Enclave": "यमुना एन्क्लेव",
+  "Model Town": "मॉडल टाउन",
+  "Old Housing Board Colony": "पुरानी हाउसिंग बोर्ड कॉलोनी",
+  "New Housing Board Colony": "नई हाउसिंग बोर्ड कॉलोनी",
+  "Tehsil Camp": "तहसील कैंप",
+  "Ansals Sushant City": "अंसल सुशांत सिटी",
+  "Sukhdev Nagar": "सुखदेव नगर",
+  "Hari Bagh Colony": "हरि बाग कॉलोनी",
+  "Bishon Sarup Colony": "बिशन सरूप कॉलोनी",
+  "Marla Colony": "मरला कॉलोनी",
+  "Sector 25 Phase 2": "सेक्टर 25 फेज़ 2",
+  "Sector 25 Part 2": "सेक्टर 25 पार्ट 2",
+  "Jagjivan Ram Colony": "जगजीवन राम कॉलोनी",
+  "Sector 9 Huda": "सेक्टर 9 हुडा",
+  "Sector 10 Huda": "सेक्टर 10 हुडा",
+  "Sector 6 Huda": "सेक्टर 6 हुडा",
+  "Sector 18 Huda": "सेक्टर 18 हुडा",
+  "Vikas Nagar": "विकास नगर",
+  "Laxmi Nagar": "लक्ष्मी नगर",
+  "Virat Nagar": "विराट नगर",
+  "Ugra Kheri": "उग्रा खेड़ी",
+  "Desraj Colony": "देसराज कॉलोनी",
+  "Chawla Colony": "चावला कॉलोनी",
+  "Rajiv Colony": "राजीव कॉलोनी",
+  "Ramesh Nagar": "रमेश नगर",
+  "Shanti Nagar": "शांति नगर",
+  "Kartar Shah Nagar": "करतार शाह नगर",
+  "Vrinda Enclave": "वृंदा एन्क्लेव",
+  "Aggarsain Colony": "अग्रसेन कॉलोनी",
+  "Friends Colony": "फ्रेंड्स कॉलोनी",
+  "Krishna Nagar": "कृष्णा नगर",
+  "New Model Town": "न्यू मॉडल टाउन",
+  "Shiv Nagar": "शिव नगर",
+  "Patel Nagar": "पटेल नगर",
+  "Rajakhedi": "राजाखेड़ी",
+  "Ashok Vihar": "अशोक विहार",
+  "Bichpadi": "बिचपड़ी",
+  "Nangal Kheri": "नांगल खेड़ी",
+  "Netaji Colony": "नेताजी कॉलोनी",
+  "Kacha Camp": "कच्चा कैंप",
+  "Baberpur Mandi": "बाबरपुर मंडी",
+  "Tdi City": "टीडीआई सिटी",
+  "Ram Nagar": "राम नगर",
+  "New Grain Market": "नई अनाज मंडी",
+  "Insar Bazaar": "इंसार बाज़ार",
+  "Chaura Bazaar": "चौड़ा बाज़ार",
+  "Pachranga Bazaar": "पचरंगा बाज़ार",
+  "Halwai Hatta": "हलवाई हट्टा",
+  "Gur Mandi": "गुड़ मंडी",
+  "Palika Bazaar": "पालिका बाज़ार",
+  "Subhash Bazaar": "सुभाष बाज़ार",
+  "Railway Road Market": "रेलवे रोड मार्केट",
+  "Kishanpura Market": "किशनपुरा मार्केट",
+  "Sanoli Road Market": "सनौली रोड मार्केट",
+  "Amar Bhawan Chowk Market": "अमर भवन चौक मार्केट",
+  "Ram Lal Chowk Market": "राम लाल चौक मार्केट",
+  "Grand Trunk Road": "जी. टी. रोड",
+  "Panipat - Shamli Road": "पानीपत शामली रोड",
+  "Devi Mandir Road": "देवी मंदिर रोड",
+  "Kabri Road": "काबड़ी रोड",
+  "Jatal Road": "जाटल रोड",
+  "Krishanpura Main Bazaar": "किशनपुरा मेन बाज़ार",
+  "Amar Bhawan Chowk Road": "अमर भवन चौक रोड",
+  "Assandh Road": "असंध रोड",
+  "Pipal Wali Gali": "पीपल वाली गली",
+  "Sanoli Road": "सनौली रोड",
+  "Gohana Road": "गोहाना रोड",
+  "Karnal": "करनाल",
+  "Ambala": "अंबाला",
+  "Delhi": "दिल्ली",
+  "Sonipat": "सोनीपत",
+  "Gohana": "गोहाना",
+  "Rohtak": "रोहतक",
+  "Assandh": "असंध",
+  "Sanoli": "सनौली",
+  "Shamli": "शामली",
+  "Panipat City": "पानीपत शहर",
+  "Panipat": "पानीपत",
+  "Grain Market": "अनाज मंडी",
+  "Bus Stand": "बस स्टैंड",
+  "Mini Secretariat": "लघु सचिवालय",
+  "Sector 13-17": "सेक्टर 13-17",
+  "Railway Station": "रेलवे स्टेशन",
+  "Red Light Chowk": "रेड लाइट चौक",
+  "Bhim Goda Chowk": "भीम गोडा चौक",
+  "Jattu Ram Chowk": "जट्टू राम चौक",
+  "Bus Stop": "बस स्टॉप"
+ },
+ "skip": [
+  "khatik basti",
+  "Temple",
+  "Industrial area",
+  "Industrial Area",
+  "Panipat",
+  "Chadau mohalla",
+  "Sethi chowk Area",
+  "Amar Bhawan chowk Area",
+  "Pachranga bazar",
+  "Insar Bazar",
+  "Subhash Bazaar",
+  "Panipat Bus Depot",
+  "Panipat Co-op. Sugar Mills Ltd.",
+  "National Fertilizer Limited",
+  "Mittal Mega Mall"
+ ],
+ "to": {
+  "Red Light Chowk": {
+   "north": [
+    "Karnal",
+    "Ambala"
+   ],
+   "south": [
+    "Sonipat",
+    "Delhi"
+   ],
+   "west": [
+    "Assandh Road",
+    "Assandh"
+   ],
+   "east": [
+    "Insar Bazaar"
+   ]
+  },
+  "Sanoli Chowk": {
+   "north": [
+    "Karnal",
+    "Ambala"
+   ],
+   "south": [
+    "Sonipat",
+    "Delhi"
+   ],
+   "east": [
+    "Sanoli",
+    "Shamli"
+   ],
+   "west": [
+    "Jatal Road",
+    "Jatal"
+   ]
+  },
+  "Gohana Chowk": {
+   "north": [
+    "Karnal",
+    "Ambala"
+   ],
+   "south": [
+    "Sonipat",
+    "Delhi"
+   ],
+   "west": [
+    "Gohana",
+    "Rohtak"
+   ]
+  },
+  "Anaj Mandi Chowk": {
+   "north": [
+    "Panipat City",
+    "Karnal"
+   ],
+   "south": [
+    "Sonipat",
+    "Delhi"
+   ],
+   "west": [
+    "Grain Market"
+   ]
+  },
+  "Siwah Chowk": {
+   "north": [
+    "Panipat City",
+    "Karnal"
+   ],
+   "south": [
+    "Sonipat",
+    "Delhi"
+   ],
+   "west": [
+    "Bus Stand",
+    "Siwah"
+   ]
+  },
+  "Sector 13/17 Chowk": {
+   "north": [
+    "Karnal",
+    "Ambala"
+   ],
+   "south": [
+    "Panipat City",
+    "Delhi"
+   ],
+   "east": [
+    "Sector 13-17"
+   ]
+  },
+  "Mini Secretariat": {
+   "north": [
+    "Karnal",
+    "Ambala"
+   ],
+   "south": [
+    "Panipat City",
+    "Delhi"
+   ],
+   "west": [
+    "Mini Secretariat"
+   ]
+  },
+  "Tehsil Mor": {
+   "north": [
+    "Karnal",
+    "Ambala"
+   ],
+   "south": [
+    "Panipat City",
+    "Delhi"
+   ],
+   "east": [
+    "Tehsil Camp"
+   ]
+  }
+ },
+ "roads": {
+  "Assandh Road Panipat": "Assandh Road",
+  "kabri road": "Kabri Road",
+  "Jatal Road": "Jatal Road",
+  "Devi Mandir Road": "Devi Mandir Road",
+  "Krishanpura Main Bazaar": "Krishanpura Main Bazaar",
+  "Amar bhawan chowk road": "Amar Bhawan Chowk Road",
+  "Pipal wali gali": "Pipal Wali Gali",
+  "Panipat - Shamli Road": "Panipat - Shamli Road"
+ },
+ "zero": [
+  -115,
+  -482
+ ],
+ "not": []
+}

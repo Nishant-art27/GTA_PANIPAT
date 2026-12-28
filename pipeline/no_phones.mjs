@@ -1,0 +1,5 @@
+// node pipeline/no_phones.mjs        After the places have been built: takes telephone numbers, mail and web addresses out of the names and addresses in web/data/places.json. The open sources contain a few that people have typed in there; the game is public, so they do not belong in it. Running it twice changes nothing.
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const F = path.join(process.env.RIDE_WEB || path.join(path.dirname(fileURLToPath(import.meta.url)), '../web'), 'data/places.json'), L = JSON.parse(fs.readFileSync(F)), NUM = /(?:(?:contact|phone|mobile|mob|ph|call|whatsapp)\.?\s*(?:no|number)?\.?\s*[:-]?\s*)?(?<!\d)(?:\+?91[\s-]*|0)?[6-9]\d{4}[\s-]?\d{5}(?!\d)/gi, NET = /\S+@\S+\.\S+|(?:https?:\/\/|www\.)\S+/gi; let n = 0;
+for (const p of L) for (const k of ['name', 'addr']) if (typeof p[k] === 'string') { const v = p[k].replace(NUM, '').replace(NET, ''); if (v !== p[k]) { p[k] = v.replace(/\s{2,}/g, ' ').replace(/[\s,;:.\-/]+$/, '').trim() || (k === 'name' ? 'Dukaan' : ''); n++; } }
+if (n) fs.writeFileSync(F, JSON.stringify(L)); console.log('numbers and addresses taken out of', n, 'fields');

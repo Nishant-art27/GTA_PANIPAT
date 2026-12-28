@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panipat Ride</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Ride a motorbike through the real streets of Panipat, by day and by night.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0d16">
+<link rel="icon" href="assets/ui/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/ui/anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/intro/1.jpg" as="image">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/systems.css"><link rel="stylesheet" href="css/talk.css"><link rel="stylesheet" href="css/radio.css"><link rel="stylesheet" href="css/intro.css"><link rel="stylesheet" href="css/skin.css"><link rel="stylesheet" href="css/menu.css">
+<script>/* day or night colours before the first paint */ try { const t = new URLSearchParams(location.search).get('time'); if (t ? t === 'night' : localStorage.getItem('panipat-night') === '1') document.documentElement.dataset.night = ''; } catch (e) {}</script>
+<script>window.__v0 = fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').catch(() => '')</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud"></div>
+<div id="boot">
+  <div class="art" aria-hidden="true"><div class="on" style="background-image:url(assets/intro/1.jpg)"></div></div>
+  <h1 class="logo" aria-label="Panipat Ride"><span lang="hi">पानीपत</span><b>PANIPAT</b><i>HR 06</i></h1>
+  <p id="bootline" role="status">Naksha khul raha hai</p><p id="bootmb" hidden></p><div class="load"><i id="bootbar"></i></div><p id="bootmsg" hidden></p>
+</div>
+<noscript>Panipat Ride needs JavaScript.</noscript>
+<script>if (location.protocol === 'file:') { document.getElementById('boot').classList.add('failed'); document.getElementById('bootline').textContent = 'Open the ride by double-clicking start.command in the Panipat ride folder. Opening this file directly does not work.'; }</script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/ui/boot.js"></script>
+</body>
+</html>

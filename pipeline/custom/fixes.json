@@ -1,0 +1,104 @@
+{
+ "note": "Integrator fixes, 23 Dec: inner lanes of the NFL township are about 4 m on the satellite picture (quarters stood on the 5.5 m class width); three footprints in Nangal Kheri lay mostly on the mapped lane. 24 Dec: way 895233714 (strip west of the GT Road opposite SD College) is paved with concrete blocks in the owner's video. Way 1083927874 (strip east of the GT Road north of Gohana Mod) is paved with blocks in the owner's pictures. The south end of the same strip joins the service road 25 m further north (road_points): the paved forecourt of Suvidha lies there on the picture.",
+ "remove": [
+  [
+   [
+    76.9766382,
+    29.3560074
+   ],
+   [
+    76.9766782,
+    29.3560189
+   ],
+   [
+    76.9766374,
+    29.3561206
+   ],
+   [
+    76.9766331,
+    29.3560826
+   ]
+  ],
+  [
+   [
+    76.9766153,
+    29.3559669
+   ],
+   [
+    76.9765983,
+    29.3559649
+   ],
+   [
+    76.9766043,
+    29.3558064
+   ],
+   [
+    76.9766563,
+    29.3558133
+   ],
+   [
+    76.9766246,
+    29.3559062
+   ]
+  ],
+  [
+   [
+    76.9765528,
+    29.3543218
+   ],
+   [
+    76.9766661,
+    29.354309
+   ],
+   [
+    76.9766721,
+    29.35437
+   ],
+   [
+    76.9766642,
+    29.354371
+   ]
+  ]
+ ],
+ "vacant": [],
+ "buildings": [],
+ "roads": [],
+ "road_widths": {
+  "259347058": 3.8,
+  "259347011": 3.8,
+  "259347049": 3.8,
+  "259347113": 3.8
+ },
+ "road_names": {},
+ "road_surfaces": {
+  "895233714": "paver",
+  "1083927874": "paver"
+ },
+ "road_shift": {
+  "259347058": [
+   0,
+   -2.0
+  ],
+  "259347011": [
+   0,
+   -1.5
+  ],
+  "259347049": [
+   0,
+   -1.0
+  ],
+  "259347113": [
+   0,
+   -1.0
+  ]
+ },
+ "road_widths_at": [
+  [
+   76.96979,
+   29.364244,
+   5.5,
+   0
+  ]
+ ],
+ "road_points": [[76.9732126, 29.3810008, 76.9731608, 29.3811434]]
+}

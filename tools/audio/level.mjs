@@ -1,0 +1,7 @@
+// Brings a sound to one loudness and writes it small, mono, as AAC (.m4a, plays in Chrome and Safari): level(from, to, { lufs, top, kbps, rate }). The gain stops where the highest sample would pass top, so nothing is over 1.
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { decode, measure } from './measure.mjs';
+export function wav(x, rate) { const b = Buffer.alloc(44 + x.length * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + x.length * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(x.length * 2, 40); for (let i = 0; i < x.length; i++) b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, x[i])) * 32767), 44 + 2 * i); return b; }
+export function level(from, to, { lufs = -20, top = 0.85, kbps = 64, rate = 44100 } = {}) {
+  const s = decode(from), m = measure(s), g = Math.min(10 ** ((lufs - m.lufs) / 20), top / (m.peak || 1)), d = fs.mkdtempSync(os.tmpdir() + '/ton-'), t = path.join(d, 'a.wav'); fs.writeFileSync(t, wav(s.x.map(v => v * g), s.rate));
+  execFileSync('afconvert', ['-f', 'm4af', '-d', `aac@${rate}`, '-b', String(kbps * 1000), t, to], { stdio: 'pipe' }); fs.rmSync(d, { recursive: true }); return { gain: Math.round(200 * Math.log10(g)) / 10, ...measure(decode(to)) };
+}

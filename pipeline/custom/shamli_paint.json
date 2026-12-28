@@ -1,0 +1,229 @@
+{
+"note": "AUDIT, 24 Dec 2026. Zebra strips, stop lines and openings of the divider of the Shamli road, measured on the satellite picture of 13 Feb 2025 (0.3 to 0.5 m; good to about 0.5 m along the road). x, z = point on the middle line between the two strips; north / south = middle of the strip on the northern / southern carriageway in metres along the road towards the east; every strip is 3.0 m deep with bars about 1 m apart, the stop line (0.3 m) lies 2.0 m in front of it as seen by the traffic, which keeps left (north side drives east). open = opening of the divider where no side road of the map opens it already. At x 5866 a bus hides the southern strip (assumed). West of x 4060 the picture shows no strip: sand on the road, and between x 2819 and 3035 the divider has no opening at all.",
+"road": "Panipat - Shamli Road",
+"crossings": [
+{
+"x": 4092.8,
+"z": 678.9,
+"north": -25.7,
+"south": 25.7
+},
+{
+"x": 4183.7,
+"z": 701.5,
+"north": -17.4,
+"south": 17.3
+},
+{
+"x": 4354.9,
+"z": 748.5,
+"north": -12.2,
+"south": 12.2,
+"open": [
+-9,
+6
+]
+},
+{
+"x": 4437.6,
+"z": 771.2,
+"north": -10.3,
+"south": 10.3,
+"open": [
+-7,
+6
+]
+},
+{
+"x": 4548.8,
+"z": 801.3,
+"north": -13.0,
+"south": 13.0
+},
+{
+"x": 4590.9,
+"z": 813.0,
+"north": -9.6,
+"south": 9.6,
+"open": [
+-6,
+6
+]
+},
+{
+"x": 4858.5,
+"z": 851.7,
+"north": -10.4,
+"south": 10.3,
+"open": [
+-8.5,
+7
+]
+},
+{
+"x": 4986.6,
+"z": 864.0,
+"north": -9.0,
+"south": 9.0,
+"open": [
+-6,
+4.5
+]
+},
+{
+"x": 5093.3,
+"z": 905.4,
+"north": -8.9,
+"south": 8.9
+},
+{
+"x": 5284.5,
+"z": 1004.5,
+"north": -9.9,
+"south": 9.9
+},
+{
+"x": 5356.2,
+"z": 1042.1,
+"north": -9.1,
+"south": 9.0
+},
+{
+"x": 5461.8,
+"z": 1096.2,
+"north": -9.8,
+"south": 9.8,
+"open": [
+-8,
+6
+]
+},
+{
+"x": 5753.5,
+"z": 1189.8,
+"north": -12.4,
+"south": 12.4
+},
+{
+"x": 5866.0,
+"z": 1209.7,
+"north": -11.8,
+"south": 11.8,
+"south_hidden": true
+},
+{
+"x": 6003.4,
+"z": 1232.3,
+"north": -24.1,
+"south": 24.1
+},
+{
+"x": 6240.0,
+"z": 1236.0,
+"north": -9.0,
+"south": 9.0,
+"open": [
+-5,
+3
+]
+},
+{
+"x": 6348.1,
+"z": 1236.5,
+"north": -8.8,
+"south": 8.8
+},
+{
+"x": 6655.6,
+"z": 1237.7,
+"north": -7.4,
+"south": 7.4,
+"open": [
+-4,
+4
+]
+},
+{
+"x": 7023.4,
+"z": 1284.7,
+"north": -14.3,
+"south": 14.4,
+"open": [
+-9.5,
+10.5
+]
+},
+{
+"x": 7147.5,
+"z": 1308.1,
+"north": -8.8,
+"south": 8.8,
+"open": [
+-6.5,
+5.5
+]
+},
+{
+"x": 7427.7,
+"z": 1309.7,
+"north": -10.2,
+"south": 10.2,
+"open": [
+-6,
+6
+]
+},
+{
+"x": 7490.2,
+"z": 1305.5,
+"north": -11.4,
+"south": 11.4,
+"open": [
+-7,
+6
+]
+},
+{
+"x": 7643.9,
+"z": 1294.5,
+"north": -10.2,
+"south": 10.1,
+"open": [
+-6,
+6
+]
+},
+{
+"x": 7731.7,
+"z": 1288.1,
+"north": -9.2,
+"south": 9.2,
+"open": [
+-5,
+5
+]
+},
+{
+"x": 7872.8,
+"z": 1277.9,
+"north": -7.5,
+"south": 7.5,
+"open": [
+-6,
+4.5
+]
+},
+{
+"x": 7974.0,
+"z": 1270.5,
+"north": -23.1,
+"south": 23.2
+},
+{
+"x": 8039.2,
+"z": 1265.2,
+"north": -20.8,
+"south": 20.8
+}
+]
+}
